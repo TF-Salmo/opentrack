@@ -9,6 +9,7 @@
 #include "video/video-widget.hpp"
 #include "compat/math-imports.hpp"
 #include "compat/check-visible.hpp"
+#include "compat/run-in-thread.hpp"
 #include "compat/sleep.hpp"
 #include "point-extractor.h"
 #include "cv/init.hpp"
@@ -60,9 +61,6 @@ namespace EasyTracker
     {
         opencv_init();
 
-        connect(&*iSettings.b, &bundle_::saving, this, &Tracker::CheckCamera, Qt::DirectConnection);
-        connect(&*iSettings.b, &bundle_::reloading, this, &Tracker::CheckCamera, Qt::DirectConnection);
-
         connect(&iSettings.fov, value_::value_changed<int>(), this, &Tracker::set_fov, Qt::DirectConnection);
         set_fov(iSettings.fov);
         // We could not get this working, nevermind
@@ -105,16 +103,12 @@ namespace EasyTracker
     Tracker::~Tracker()
     {
         iThread.exit();
-        iThread.wait();        
+        wait_for_thread(iThread);
 
         if (iDebug)
             cv::destroyWindow("Preview");
         
-        if (camera)
-        {
-            QMutexLocker l(&camera_mtx);
-            camera->stop();
-        }        
+        camera.close();
     }
 
 
@@ -684,15 +678,7 @@ namespace EasyTracker
         iTimer.start();
 
         bool new_frame = false;
-        {
-            QMutexLocker l(&camera_mtx);
-
-            if (camera)
-            {
-                std::tie(iFrame, new_frame) = camera->get_frame();
-            }
-                    
-        }
+        std::tie(iFrame, new_frame) = camera.get_frame();
 
         if (new_frame)
         {
@@ -719,9 +705,7 @@ namespace EasyTracker
     /// @return True if camera was just started, false otherwise.
     bool Tracker::CheckCamera()
     {
-        QMutexLocker l(&camera_mtx);
-
-        if (camera->is_open())
+        if (camera.is_open())
         {
             return false;
         }
@@ -730,7 +714,14 @@ namespace EasyTracker
         iCameraInfo.width = iSettings.cam_res_x;
         iCameraInfo.height = iSettings.cam_res_y;
 
-        bool res = camera->start(iCameraInfo);
+        if (!camera.open(iSettings.camera_name, iCameraInfo))
+        {
+            // We'll be back on the next tick. Tell the user only once.
+            iCameraInfo.show_errors = false;
+            return false;
+        }
+
+        iCameraInfo = camera.get_info();
         //portable::sleep(5000);
 
         // We got our camera intrinsics, create corresponding matrices
@@ -739,20 +730,17 @@ namespace EasyTracker
         // If ever the camera implementation provided an FPS now is the time to apply it
         DoSetFps(iCameraInfo.fps);
 
-        return res;
+        return true;
     }
 
     void Tracker::set_fov(int value)
     {
         (void)value;
-        //QMutexLocker l(&camera_mtx);
-
     }
 
     // Calling this from another thread than the one it belongs too after it's started somehow breaks our timer
     void Tracker::SetFps(int aFps)
     {
-        QMutexLocker l(&camera_mtx);
         DoSetFps(aFps);
     }
 
@@ -836,10 +824,8 @@ namespace EasyTracker
             return module_status("Error: Solver not supported use either P3P or AP3P.");
         }
 
-        // Create our camera
-        camera = video::make_camera(iSettings.camera_name);
-
-        if (!camera)
+        // It's opened later from our own thread
+        if (!video::make_camera(iSettings.camera_name))
             return error(QStringLiteral("Can't open camera %1").arg(iSettings.camera_name));
 
         //video_frame->setAttribute(Qt::WA_NativeWindow);

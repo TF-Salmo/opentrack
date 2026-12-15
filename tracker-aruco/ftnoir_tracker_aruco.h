@@ -13,7 +13,7 @@
 #include "api/plugin-api.hpp"
 #include "cv/video-widget.hpp"
 #include "compat/timer.hpp"
-#include "video/camera.hpp"
+#include "video/persistent-camera.hpp"
 
 #include "aruco/markerdetector.h"
 
@@ -79,8 +79,7 @@ public:
     void run() override;
 
     void getRT(cv::Matx33d &r, cv::Vec3d &t);
-    QMutex camera_mtx;
-    std::unique_ptr<video::impl::camera> camera;
+    video::persistent_camera camera;
 
 private:
     bool detect_with_roi();

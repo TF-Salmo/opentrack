@@ -610,50 +610,6 @@ bool NeuralNetTracker::load_and_initialize_model()
 
 bool NeuralNetTracker::open_camera()
 {
-    QMutexLocker l(&camera_mtx_);
-
-    camera_ = video::make_camera(settings_.camera_name, &opened_camera_name_);
-
-    if (!camera_)
-        return false;
-
-    if (!start_camera(*camera_, true))
-    {
-        qDebug() << "neuralnet tracker: can't open camera";
-        return false;
-    }
-
-    return true;
-}
-
-void NeuralNetTracker::reconnect_camera()
-{
-    // Starting and stopping a camera may need the GUI thread, which in turn
-    // may be waiting for `camera_mtx_'. Only hold it to access the pointer.
-    std::unique_ptr<video::impl::camera> camera;
-
-    {
-        QMutexLocker l(&camera_mtx_);
-        camera = std::move(camera_);
-    }
-
-    // The device has to be closed before it can be opened again.
-    camera = nullptr;
-
-    // Null until it's plugged in. Never switch to some other camera here.
-    camera = video::make_camera_(opened_camera_name_);
-
-    if (!camera || !start_camera(*camera, false))
-        return;
-
-    qDebug() << "neuralnet tracker: camera reconnected" << opened_camera_name_;
-
-    QMutexLocker l(&camera_mtx_);
-    camera_ = std::move(camera);
-}
-
-bool NeuralNetTracker::start_camera(video::impl::camera& camera, bool show_errors) const
-{
     int rint = std::clamp(*settings_.resolution, 0, (int)std::size(resolution_choices) - 1);
     resolution_tuple res = resolution_choices[rint];
     int fps = enum_to_fps(settings_.force_fps);
@@ -669,19 +625,19 @@ bool NeuralNetTracker::start_camera(video::impl::camera& camera, bool show_error
         args.fps = fps;
 
     args.use_mjpeg = settings_.use_mjpeg;
-    args.show_errors = show_errors;
 
-    return camera.start(args);
+    if (!camera_.open(settings_.camera_name, args))
+    {
+        qDebug() << "neuralnet tracker: can't open camera";
+        return false;
+    }
+
+    return true;
 }
 
 bool NeuralNetTracker::read_frame()
 {
-    QMutexLocker l(&camera_mtx_);
-
-    if (!camera_)
-        return false;
-
-    const auto result = camera_->get_frame();
+    const auto result = camera_.get_frame();
     const video::frame& img = std::get<0>(result);
 
     if (!std::get<1>(result))
@@ -726,15 +682,8 @@ void NeuralNetTracker::run()
             last_roi_.reset();
             last_localizer_roi_.reset();
             last_pose_.reset();
-
-            if (reconnect_timer_.should_reconnect())
-                reconnect_camera();
-            else
-                portable::sleep(100);
             continue;
         }
-
-        reconnect_timer_.frame_received();
 
         pyramid_.init(frame_copy_);
         intrinsics_ = make_intrinsics(aspect(pyramid_.image()), settings_);
@@ -936,16 +885,7 @@ void NeuralNetDialog::doCancel()
 void NeuralNetDialog::camera_settings()
 {
     if (tracker_)
-    {
-        // The tracker holds the mutex for longer when the camera stops
-        // responding. Don't freeze the GUI then, there's nothing to show.
-        if (tracker_->camera_mtx_.tryLock(500))
-        {
-            if (tracker_->camera_)
-                (void)tracker_->camera_->show_dialog();
-            tracker_->camera_mtx_.unlock();
-        }
-    }
+        (void)tracker_->camera_.show_dialog();
     else
         (void)video::show_dialog(settings_.camera_name);
 }

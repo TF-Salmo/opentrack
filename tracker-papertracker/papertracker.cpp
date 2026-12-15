@@ -10,6 +10,7 @@
 #include "marker-refine.h"
 #include "api/plugin-api.hpp"
 #include "cv/init.hpp"
+#include "compat/run-in-thread.hpp"
 #include "compat/sleep.hpp"
 #if __has_include(<opencv2/calib3d.hpp>)
 #   include <opencv2/calib3d.hpp>
@@ -39,11 +40,7 @@ namespace {
 */
 bool PaperTracker::open_camera()
 {
-    /* Prevent concurrent access to the camera.
-    */
-    QMutexLocker l(&camera_mtx);
-
-    /* Create camera object.
+    /* Choose camera.
     */
     QString camera_name = static_settings.camera_name;
 
@@ -56,10 +53,6 @@ bool PaperTracker::open_camera()
         camera_name = camera_names[0];
     }
 
-    camera = video::make_camera(camera_name);
-    if (!camera)
-        return false;
-
     /* Start camera.
     */
     video::impl::camera::info args {};
@@ -68,7 +61,7 @@ bool PaperTracker::open_camera()
     args.fps = static_settings.fps;
     args.use_mjpeg = static_settings.use_mjpeg;
 
-    if (!camera->start(args)) {
+    if (!camera.open(camera_name, args)) {
         qDebug() << "PaperTracker: could not open camera.";
         return false;
     }
@@ -1281,17 +1274,10 @@ void PaperTracker::run() {
         video::frame frame;
         bool new_frame;
 
-        {
-            QMutexLocker l(&camera_mtx);
+        std::tie(frame, new_frame) = camera.get_frame();
 
-            std::tie(frame, new_frame) = camera->get_frame();
-
-            if (!new_frame) {
-                l.unlock();
-                portable::sleep(100);
-                continue;
-            }
-        }
+        if (!new_frame)
+            continue;
 
         /* Frames must have 1 (grayscale) or 3 (color) channels.
         */
@@ -1488,7 +1474,7 @@ PaperTracker::PaperTracker() :
 */
 PaperTracker::~PaperTracker() {
     requestInterruption();
-    wait();
+    wait_for_thread(*this);
     portable::sleep(1000);
 }
 

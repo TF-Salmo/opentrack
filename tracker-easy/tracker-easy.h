@@ -10,7 +10,7 @@
 #include "api/plugin-api.hpp"
 #include "cv/numeric.hpp"
 #include "video/video-widget.hpp"
-#include "video/camera.hpp"
+#include "video/persistent-camera.hpp"
 #include "compat/timer.hpp"
 
 
@@ -82,13 +82,12 @@ namespace EasyTracker
         
         //
 
-        bool CheckCamera();
+        bool CheckCamera(); // only call it from our own thread
         void set_fov(int value);
         void SetFps(int aFps);
         void DoSetFps(int aFps);
         void UpdateSettings();
 
-        QMutex camera_mtx;
         QThread iThread;
         QTimer iTicker;
 
@@ -101,7 +100,7 @@ namespace EasyTracker
 
         PointExtractor iPointExtractor;
 
-        std::unique_ptr<video::impl::camera> camera;
+        video::persistent_camera camera;
         video::impl::camera::info iCameraInfo;
         std::unique_ptr<video_widget> widget;
 

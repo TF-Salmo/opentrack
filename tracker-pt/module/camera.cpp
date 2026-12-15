@@ -7,10 +7,7 @@
 
 #include "camera.h"
 #include "frame.hpp"
-#include "compat/sleep.hpp"
 #include <opencv2/core/mat.hpp>
-
-#include <QDebug>
 
 namespace pt_module {
 
@@ -30,8 +27,7 @@ QString Camera::get_active_name() const
 
 void Camera::show_camera_settings()
 {
-    if (cap)
-        (void)cap->show_dialog();
+    (void)cap.show_dialog();
 }
 
 Camera::result Camera::get_info() const
@@ -50,8 +46,6 @@ Camera::result Camera::get_frame(pt_frame& frame_)
 
     if (new_frame)
     {
-        reconnect_timer.frame_received();
-
         const f dt = (f)t.elapsed_seconds();
         t.start();
 
@@ -73,48 +67,10 @@ Camera::result Camera::get_frame(pt_frame& frame_)
     }
     else
     {
-        if (reconnect_timer.should_reconnect())
-        {
-            frame = cv::Mat(); // refers to the old camera's memory
-            reconnect();
-        }
-        else
-            // without an open camera we get here immediately. don't spin.
-            portable::sleep(50);
-
+        frame = cv::Mat(); // may refer to memory of a camera that's gone
+        t.start(); // a dropout doesn't count for the framerate
         return { false, {} };
     }
-}
-
-bool Camera::start_device(camera& device, bool show_errors) const
-{
-    camera::info info {};
-    info.fps = (int)cam_desired.fps;
-    info.width = cam_desired.res_x;
-    info.height = cam_desired.res_y;
-    info.use_mjpeg = cam_desired.use_mjpeg;
-    info.num_channels = s.blob_color == pt_color_hardware ? 1 : 3;
-    info.show_errors = show_errors;
-
-    return device.start(info);
-}
-
-void Camera::reconnect()
-{
-    // the device has to be closed before it can be opened again
-    cap = nullptr;
-
-    // null until it's plugged in. never switch to some other camera here.
-    auto device = video::make_camera_(device_name);
-
-    if (!device || !start_device(*device, false))
-        return;
-
-    qDebug() << "pt: camera reconnected" << device_name;
-
-    cap = std::move(device);
-    dt_mean = 0;
-    t.start();
 }
 
 bool Camera::start(const pt_settings& s)
@@ -130,7 +86,7 @@ bool Camera::start(const pt_settings& s)
             cam_desired.res_x != res_x ||
             cam_desired.res_y != res_y ||
             cam_desired.use_mjpeg != use_mjpeg ||
-            !cap || !cap->is_open())
+            !cap.is_open())
         {
             stop();
 
@@ -141,12 +97,14 @@ bool Camera::start(const pt_settings& s)
             cam_desired.fov = fov;
             cam_desired.use_mjpeg = use_mjpeg;
 
-            cap = video::make_camera(name, &device_name);
+            video::persistent_camera::info args {};
+            args.fps = fps;
+            args.width = res_x;
+            args.height = res_y;
+            args.use_mjpeg = use_mjpeg;
+            args.num_channels = s.blob_color == pt_color_hardware ? 1 : 3;
 
-            if (!cap)
-                goto fail;
-
-            if (!start_device(*cap, true))
+            if (!cap.open(name, args))
                 goto fail;
 
             cam_info = pt_camera_info();
@@ -173,27 +131,23 @@ fail:
 
 void Camera::stop()
 {
-    cap = nullptr;
+    cap.close();
     cam_info = {};
     cam_desired = {};
 }
 
 bool Camera::get_frame_(cv::Mat& img)
 {
-    if (cap && cap->is_open())
-    {
-        auto [ frame, ret ] = cap->get_frame();
-        if (ret)
-        {
-            int stride = frame.stride;
-            if (stride == 0)
-                stride = cv::Mat::AUTO_STEP;
-            img = cv::Mat(frame.height, frame.width, CV_8UC(frame.channels), (void*)frame.data, (size_t)stride);
-            return true;
-        }
-    }
+    const auto [ frame, ret ] = cap.get_frame();
 
-    return false;
+    if (!ret)
+        return false;
+
+    int stride = frame.stride;
+    if (stride == 0)
+        stride = cv::Mat::AUTO_STEP;
+    img = cv::Mat(frame.height, frame.width, CV_8UC(frame.channels), (void*)frame.data, (size_t)stride);
+    return true;
 }
 
 } // ns pt_module

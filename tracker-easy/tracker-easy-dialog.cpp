@@ -184,10 +184,7 @@ namespace EasyTracker
     void Dialog::show_camera_settings()
     {
         if (tracker)
-        {
-            QMutexLocker l(&tracker->camera_mtx);
-            (void)tracker->camera->show_dialog();
-        }
+            (void)tracker->camera.show_dialog();
         else
             (void)video::show_dialog(s.camera_name);
     }

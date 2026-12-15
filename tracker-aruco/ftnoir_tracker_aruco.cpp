@@ -6,6 +6,7 @@
  */
 
 #include "ftnoir_tracker_aruco.h"
+#include "compat/run-in-thread.hpp"
 #include "compat/sleep.hpp"
 #include "compat/math-imports.hpp"
 #include "cv/init.hpp"
@@ -77,7 +78,7 @@ aruco_tracker::aruco_tracker()
 aruco_tracker::~aruco_tracker()
 {
     requestInterruption();
-    wait();
+    wait_for_thread(*this);
     // fast start/stop causes breakage
     portable::sleep(1000);
 }
@@ -168,13 +169,6 @@ bool aruco_tracker::open_camera()
     resolution_tuple res = resolution_choices[rint];
     int fps = enum_to_fps(s.force_fps);
 
-    QMutexLocker l(&camera_mtx);
-
-    camera = video::make_camera(s.camera_name);
-
-    if (!camera)
-        return false;
-
     video::impl::camera::info args {};
 
     if (res.width)
@@ -187,7 +181,7 @@ bool aruco_tracker::open_camera()
 
     args.use_mjpeg = s.use_mjpeg;
 
-    if (!camera->start(args))
+    if (!camera.open(s.camera_name, args))
     {
         qDebug() << "aruco tracker: can't open camera";
         return false;
@@ -381,16 +375,10 @@ void aruco_tracker::run()
     while (!isInterruptionRequested())
     {
         {
-            QMutexLocker l(&camera_mtx);
-
-            auto [ img, res ] = camera->get_frame();
+            auto [ img, res ] = camera.get_frame();
 
             if (!res)
-            {
-                l.unlock();
-                portable::sleep(100);
                 continue;
-            }
 
             color = cv::Mat(img.height, img.width, CV_8UC(img.channels), (void*)img.data, img.stride);
 
@@ -601,10 +589,7 @@ void aruco_dialog::doCancel()
 void aruco_dialog::camera_settings()
 {
     if (tracker)
-    {
-        QMutexLocker l(&tracker->camera_mtx);
-        (void)tracker->camera->show_dialog();
-    }
+        (void)tracker->camera.show_dialog();
     else
         (void)video::show_dialog(s.camera_name);
 }

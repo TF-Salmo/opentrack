@@ -14,7 +14,7 @@
 #include <string>
 #include "api/plugin-api.hpp"
 #include "cv/video-widget.hpp"
-#include "video/camera.hpp"
+#include "video/persistent-camera.hpp"
 #include "compat/timer.hpp"
 #include "aruco/markerdetector.h"
 #include "aruco/arucofidmarkers.h"
@@ -136,7 +136,7 @@ private:
     cv::Vec3d key_marker_local_tvec;
     aruco::MarkerDetector detector;
     papertracker_dictionary current_dictionary;
-    std::unique_ptr<video::impl::camera> camera;
+    video::persistent_camera camera;
     cv::Matx33d camera_matrix;
     std::vector<double> dist_coeffs;
     bool has_key_marker;
@@ -163,7 +163,6 @@ private:
     double fps = 0;
     std::string osd_label;
     double no_detection_timeout = 0;
-    QMutex camera_mtx;
     QMutex data_mtx;
     QMutex settings_update_mtx;
     bool started_;

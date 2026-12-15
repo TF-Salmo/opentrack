@@ -18,8 +18,7 @@
 #include "cv/translation-calibrator.hpp"
 #include "cv/video-widget.hpp"
 #include "options/options.hpp"
-#include "video/camera.hpp"
-#include "video/reconnect-timer.hpp"
+#include "video/persistent-camera.hpp"
 
 #include <QDialog>
 #include <QHBoxLayout>
@@ -147,15 +146,11 @@ public:
     Affine pose();
     std::tuple<cv::Size, double, double> stats() const;
 
-    QMutex camera_mtx_;
-    std::unique_ptr<video::impl::camera> camera_; // null while disconnected
+    video::persistent_camera camera_;
 
 private:
     bool detect();
     bool open_camera();
-    bool start_camera(video::impl::camera& camera, bool show_errors) const;
-    // Opens the same camera again after it stopped sending frames.
-    void reconnect_camera();
     bool read_frame();
     void copy_frame(const video::frame& frame, cv::Mat& dest) const;
     static void maybe_load_onnxruntime_dynamically();
@@ -177,9 +172,6 @@ private:
     Ort::Env env_{ nullptr };
     std::optional<Localizer> localizer_;
     std::optional<PoseEstimator> poseestimator_;
-
-    QString opened_camera_name_;
-    video::reconnect_timer reconnect_timer_;
 
     cv::Mat frame_copy_ = {};
     ImagePyramid pyramid_ = {};
