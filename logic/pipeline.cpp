@@ -569,7 +569,10 @@ ok:
         if (m(i).opts.invert_post)
             value(i) = -value(i);
 
-    libs.pProtocol->pose(value, raw);
+    // Unlike when disabled, send nothing at all. Games that notice there's no
+    // new data let the view be controlled by other means.
+    if (!b.get(f_paused))
+        libs.pProtocol->pose(value, raw);
 
     {
         QMutexLocker foo(&mtx);
@@ -719,6 +722,7 @@ void pipeline::set_zero(bool value) { b.set(f_zero, value); }
 
 void pipeline::toggle_zero() { b.negate(f_zero); }
 bool pipeline::is_zero() const { QMutexLocker l(&b.lock); return !!(b.flags & f_zero); }
+void pipeline::toggle_paused() { b.negate(f_paused); }
 void pipeline::toggle_enabled() { b.negate(f_enabled_p); }
 bool pipeline::is_enabled() const { QMutexLocker l(&b.lock); return !!(b.flags & f_enabled_p); }
 
@@ -752,6 +756,7 @@ bits::bits()
     set(f_enabled_p, true);
     set(f_enabled_h, true);
     set(f_zero, false);
+    set(f_paused, false);
 }
 
 } // ns pipeline_impl

@@ -168,6 +168,9 @@ options_dialog::options_dialog(std::unique_ptr<ITrackerDialog>& tracker_dialog_,
         { main.key_zero_press1, ui.zero_held_text, ui.bind_zero_held },
         { main.key_zero_press2, ui.zero_held_text_2, ui.bind_zero_held_2 },
 
+        { main.key_pause1, ui.pause_text, ui.bind_pause },
+        { main.key_pause2, ui.pause_text_2, ui.bind_pause_2 },
+
         { main.key_start_tracking1, ui.start_tracking_text, ui.bind_start },
         { main.key_start_tracking2, ui.start_tracking_text_2, ui.bind_start_2 },
 

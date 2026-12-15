@@ -110,6 +110,9 @@ struct OTR_LOGIC_EXPORT main_settings final
     key_opts key_zero_press1 { b, "zero-press" };
     key_opts key_zero_press2 { b, "zero-press-alt" };
 
+    key_opts key_pause1 { b, "pause" };
+    key_opts key_pause2 { b, "pause-alt" };
+
     value<bool> tracklogging_enabled { b, "tracklogging-enabled", false };
     value<QString> tracklogging_filename { b, "tracklogging-filename", {} };
 

@@ -57,6 +57,7 @@ enum bit_flags : unsigned {
     f_enabled_h      = 1 << 2,
     f_enabled_p      = 1 << 3,
     f_zero           = 1 << 4,
+    f_paused         = 1 << 5,
 };
 
 struct OTR_LOGIC_EXPORT bits
@@ -128,6 +129,7 @@ public:
 
     void toggle_zero();
     bool is_zero() const;
+    void toggle_paused();
     void toggle_enabled();
     bool is_enabled() const;
 
