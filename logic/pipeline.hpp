@@ -33,16 +33,11 @@ using vec3_bool = Mat<bool, 6, 1>;
 
 class reltrans
 {
-    Pose_ interp_pos;
-    Timer interp_timer;
-
     // this implements smooth transition into reltrans mode
     // once not aiming anymore. see `apply_pipeline()'.
-    Timer interp_phase_timer;
-    unsigned RC_stage = 0;
-
-    bool moving_to_reltans = false;
-    bool in_zone = false;
+    Timer blend_timer;
+    double blend = 0;         // 0: position as-is, 1: relative translation
+    bool blend_valid = false; // otherwise start without a transition
 
 public:
     reltrans();

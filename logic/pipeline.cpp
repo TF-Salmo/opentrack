@@ -65,9 +65,7 @@ reltrans::reltrans() = default;
 
 void reltrans::on_center()
 {
-    interp_pos = { 0, 0, 0 };
-    in_zone = false;
-    moving_to_reltans = false;
+    blend_valid = false;
 }
 
 Pose_ reltrans::rotate(const rmat& R, const Pose_& in, vec3_bool disable) const
@@ -101,92 +99,56 @@ Pose_ reltrans::rotate(const rmat& R, const Pose_& in, vec3_bool disable) const
 Pose reltrans::apply_pipeline(reltrans_state state, const Pose& value,
                               const vec6_bool& disable, bool neck_enable, int neck_z)
 {
+    const bool enabled = state != reltrans_disabled;
+    bool in_zone = enabled;
+
+    if (state == reltrans_non_center)
+    {
+        // only when looking behind or downward
+        const bool looking_down = value(Pitch) < 20;
+        in_zone = looking_down ? std::fabs(value(Yaw)) > 35 : std::fabs(value(Yaw)) > 65;
+    }
+
+    // Crossing the zone's edge changes what a given head position means, so
+    // fade between both meanings. Only the weight is smoothed, never the
+    // position itself, hence leaning isn't delayed during the transition.
+    {
+        constexpr double blend_time = .4; // seconds
+        // the timer isn't updated when tracking is lost
+        const double step = std::min(blend_timer.elapsed_seconds(), .1) / blend_time;
+        blend_timer.start();
+
+        if (!blend_valid)
+            blend = in_zone;
+        else
+            blend = std::clamp(blend + (in_zone ? step : -step), 0., 1.);
+
+        blend_valid = true;
+    }
+
     Pose_ rel((const double*)value);
 
-    if (state != reltrans_disabled)
+    if (blend > 0 || neck_enable)
     {
-        bool in_zone_ = true;
-        if (state == reltrans_non_center)
+        constexpr double d2r = M_PI / 180;
+
+        // the source axis switches belong to relative translation.
+        // ignore them when only the neck is in use.
+        const rmat R = euler_to_rmat(
+            Pose_(value(Yaw)   * d2r * !(enabled && disable(Yaw)),
+                  value(Pitch) * d2r * !(enabled && disable(Pitch)),
+                  value(Roll)  * d2r * !(enabled && disable(Roll))));
+
+        if (blend > 0)
         {
-            const bool looking_down = value(Pitch) < 20;
-            in_zone_ = looking_down ? std::fabs(value(Yaw)) > 35 : std::fabs(value(Yaw)) > 65;
+            const double w = blend * blend * (3 - 2 * blend); // smoothstep
+            rel = rel * (1 - w) + rotate(R, rel, &disable[TX]) * w;
         }
 
-        if (!moving_to_reltans && in_zone != in_zone_)
-        {
-            //qDebug() << "reltrans-interp: START" << tcomp_in_zone_;
-            moving_to_reltans = true;
-            interp_timer.start();
-            interp_phase_timer.start();
-            RC_stage = 0;
-        }
-
-        in_zone = in_zone_;
-
-        // only when looking behind or downward
-        if (in_zone)
-        {
-            constexpr double d2r = M_PI / 180;
-
-            const rmat R = euler_to_rmat(
-                Pose_(value(Yaw)   * d2r * !disable(Yaw),
-                      value(Pitch) * d2r * !disable(Pitch),
-                      value(Roll)  * d2r * !disable(Roll)));
-
-            rel = rotate(R, rel, &disable[TX]);
-
-            // dynamic neck
-            if (neck_enable && (state != reltrans_non_center || !in_zone))
-            {
-                const Pose_ neck = apply_neck(R, -neck_z, disable(TZ));
-
-                for (unsigned k = 0; k < 3; k++)
-                    rel(k) += neck(k);
-            }
-        }
-
-        if (moving_to_reltans)
-        {
-            const double dt = interp_timer.elapsed_seconds();
-
-            static constexpr double RC_stages[] = { 2, 1, .5, .1, .05 };
-            static constexpr double RC_time_deltas[] = { 1, .25, .25, 2 };
-
-            interp_timer.start();
-
-            if (RC_stage + 1 < std::size(RC_stages) &&
-                interp_phase_timer.elapsed_seconds() > RC_time_deltas[RC_stage])
-            {
-                RC_stage++;
-                interp_phase_timer.start();
-            }
-
-            const double RC = RC_stages[RC_stage];
-            const double alpha = dt/(dt+RC);
-
-            constexpr double eps = .01;
-
-            interp_pos = interp_pos * (1-alpha) + rel * alpha;
-
-            const Pose_ tmp = rel - interp_pos;
-            rel = interp_pos;
-            const double delta = std::fabs(tmp(0)) + std::fabs(tmp(1)) + std::fabs(tmp(2));
-
-            //qDebug() << "reltrans-interp: delta" << delta << "phase" << RC_phase;
-
-            if (delta < eps)
-            {
-                //qDebug() << "reltrans-interp: STOP";
-                moving_to_reltans = false;
-            }
-        }
-        else
-            interp_pos = rel;
-    }
-    else
-    {
-        moving_to_reltans = false;
-        in_zone = false;
+        // The neck only depends on rotation and is zero when looking forward.
+        // It needs neither relative translation nor the fading above.
+        if (neck_enable)
+            rel = rel + apply_neck(R, -neck_z, disable(TZ));
     }
 
     return {
