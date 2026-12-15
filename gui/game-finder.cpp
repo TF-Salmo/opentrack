@@ -36,7 +36,7 @@ const QRegularExpression& skipped_exes()
 {
     static const QRegularExpression re {
         "redist|dotnet|^ndp\\d|setup|install|^unins|crash|report|anticheat|battleye"
-        "|cef|webhelper|subprocess|server|editor|modelviewer|updater",
+        "|cef|webhelper|subprocess|server|editor|modelviewer|updater|wizard|config|settings",
         QRegularExpression::CaseInsensitiveOption
     };
     return re;
