@@ -22,6 +22,16 @@
     </widget>
    </item>
    <item>
+    <widget class="QPushButton" name="detect">
+     <property name="toolTip">
+      <string>Look for installed games and running programs, then choose which ones to add</string>
+     </property>
+     <property name="text">
+      <string>Detect games...</string>
+     </property>
+    </widget>
+   </item>
+   <item>
     <widget class="FancyTable" name="tableWidget">
      <property name="sizePolicy">
       <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
@@ -142,6 +152,7 @@
  </customwidgets>
  <tabstops>
   <tabstop>enabled</tabstop>
+  <tabstop>detect</tabstop>
   <tabstop>add</tabstop>
   <tabstop>remove</tabstop>
  </tabstops>

@@ -45,6 +45,7 @@ public slots:
 private slots:
     void add();
     void remove();
+    void detect();
 };
 
 class BrowseButton : public QPushButton

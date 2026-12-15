@@ -7,6 +7,7 @@
  */
 
 #include "process_detector.h"
+#include "game-finder.hpp"
 #include "options/options.hpp"
 #include "compat/process-list.hpp"
 #include "compat/base-path.hpp"
@@ -16,6 +17,13 @@
 #include <QComboBox>
 #include <QString>
 #include <QHash>
+#include <QApplication>
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QLabel>
+#include <QListWidget>
+#include <QMessageBox>
+#include <QVBoxLayout>
 #include <QPushButton>
 #include <QSettings>
 #include <QtEvents>
@@ -144,6 +152,10 @@ process_detector::process_detector(QWidget* parent) : QWidget(parent)
     ui.setupUi(this);
     connect(ui.add, SIGNAL(clicked()), this, SLOT(add()));
     connect(ui.remove, SIGNAL(clicked()), this, SLOT(remove()));
+    connect(ui.detect, &QPushButton::clicked, this, &process_detector::detect);
+#ifndef _WIN32
+    ui.detect->hide();
+#endif
 
     load_rows();
 
@@ -186,6 +198,67 @@ void process_detector::remove()
     int r = ui.tableWidget->currentRow();
     if (r != -1)
         ui.tableWidget->removeRow(r);
+}
+
+void process_detector::detect()
+{
+    QApplication::setOverrideCursor(Qt::WaitCursor);
+    const auto games = find_games();
+    QApplication::restoreOverrideCursor();
+
+    QStringList listed;
+    for (int i = 0; i < ui.tableWidget->rowCount(); i++)
+        listed.append(ui.tableWidget->item(i, 0)->text());
+
+    QDialog dlg(this);
+    dlg.setWindowTitle(tr("Detect games"));
+    dlg.resize(520, 400);
+
+    auto* label = new QLabel(tr("Tick the games to add. They will use the current profile, %1.").arg(ini_filename()));
+    label->setWordWrap(true);
+    auto* list = new QListWidget;
+    auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
+    connect(buttons, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
+    connect(buttons, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+
+    auto* layout = new QVBoxLayout(&dlg);
+    layout->addWidget(label);
+    layout->addWidget(list);
+    layout->addWidget(buttons);
+
+    for (auto const& g : games)
+    {
+        if (listed.contains(g.exe, Qt::CaseInsensitive))
+            continue;
+        auto text = g.running ? tr("Running now: %1 (%2)") : tr("%1 (%2)");
+        auto* item = new QListWidgetItem(text.arg(g.name, g.exe), list);
+        item->setData(Qt::UserRole, g.exe);
+        item->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsUserCheckable);
+        // running programs may be anything, so leave those to the user
+        item->setCheckState(g.running ? Qt::Unchecked : Qt::Checked);
+    }
+
+    if (!list->count())
+    {
+        QMessageBox::information(this, tr("Detect games"),
+                                 tr("No new games were found. Start the game, then try again."));
+        return;
+    }
+
+    if (dlg.exec() != QDialog::Accepted)
+        return;
+
+    bool added = false;
+    for (int i = 0; i < list->count(); i++)
+        if (auto* item = list->item(i); item->checkState() == Qt::Checked)
+        {
+            add_row(item->data(Qt::UserRole).toString());
+            added = true;
+        }
+
+    // the list does nothing while this is off
+    if (added)
+        ui.enabled->setChecked(true);
 }
 
 bool process_detector_worker::should_stop()
