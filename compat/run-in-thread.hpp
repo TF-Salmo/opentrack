@@ -11,6 +11,8 @@
 #include <condition_variable>
 #include <utility>
 
+#include <QCoreApplication>
+#include <QEvent>
 #include <QObject>
 #include <QThread>
 
@@ -66,4 +68,15 @@ void run_in_thread_async(QObject* obj, F&& fun)
 
     QObject src;
     QObject::connect(&src, &QObject::destroyed, obj, std::forward<F>(fun), Qt::QueuedConnection);
+}
+
+// Waits for a thread to finish. Unlike with a plain QThread::wait(), the thread
+// can still use run_in_thread_sync(qApp, ...) while the GUI thread is waiting.
+inline void wait_for_thread(QThread& thread)
+{
+    if (qApp && qApp->thread() == QThread::currentThread())
+        while (!thread.wait(10))
+            QCoreApplication::sendPostedEvents(qApp, QEvent::MetaCall);
+    else
+        thread.wait();
 }

@@ -56,16 +56,24 @@ std::unique_ptr<camera_impl> make_camera_(const QString& name)
     return nullptr;
 }
 
-std::unique_ptr<camera_impl> make_camera(const QString& name)
+std::unique_ptr<camera_impl> make_camera(const QString& name, QString* actual_name)
 {
     if (auto ret = make_camera_(name))
+    {
+        if (actual_name)
+            *actual_name = name;
         return ret;
+    }
 
     auto [metadata, mtx] = get_metadata();
     for (auto& camera : metadata)
         for (const QString& name_ : camera->camera_names())
             if (auto ret = camera->make_camera(name_))
+            {
+                if (actual_name)
+                    *actual_name = name_;
                 return ret;
+            }
 
     return nullptr;
 }

@@ -13,6 +13,7 @@
 #include "video/video-widget.hpp"
 #include "compat/math-imports.hpp"
 #include "compat/check-visible.hpp"
+#include "compat/run-in-thread.hpp"
 #include "compat/thread-name.hpp"
 #include "compat/qt-dpi.hpp"
 
@@ -40,7 +41,7 @@ Tracker_PT::Tracker_PT(pointer<pt_runtime_traits> const& traits) :
 Tracker_PT::~Tracker_PT()
 {
     requestInterruption();
-    wait();
+    wait_for_thread(*this);
 
     if (camera)
         camera->stop();

@@ -387,7 +387,7 @@ void aruco_tracker::run()
 
             if (!res)
             {
-                camera_mtx.unlock();
+                l.unlock();
                 portable::sleep(100);
                 continue;
             }

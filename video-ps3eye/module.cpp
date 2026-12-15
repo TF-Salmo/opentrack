@@ -113,8 +113,13 @@ bool check_device_exists()
         return false;
 #endif
 
+#ifdef _WIN32
+    // it's cheap here, so notice when the camera is plugged in or out
+    return device_count() > 0;
+#else
     static bool ret = device_count() > 0;
     return ret;
+#endif
 }
 
 static const QString camera_name = QStringLiteral("PS3 Eye open driver");
@@ -165,17 +170,22 @@ void ps3eye_camera::stop()
 {
     open = false;
 
-    if (wrapper && wrapper->state() != QProcess::NotRunning)
+    if (wrapper)
     {
         volatile auto& ptr = *(ps3eye::shm*)shm.ptr();
         ptr.in.do_exit = 1;
         std::atomic_thread_fence(std::memory_order_seq_cst);
+        // the process may have exited by itself if the camera was unplugged.
+        // either way QProcess must be destroyed in the thread it belongs to.
         run_in_thread_sync(qApp, [this] {
-            wrapper->waitForFinished(1000);
-
             if (wrapper->state() != QProcess::NotRunning)
-                wrapper->kill();
-            wrapper->waitForFinished(1000);
+            {
+                wrapper->waitForFinished(1000);
+
+                if (wrapper->state() != QProcess::NotRunning)
+                    wrapper->kill();
+                wrapper->waitForFinished(1000);
+            }
             wrapper = std::nullopt;
         });
     }
@@ -190,6 +200,11 @@ bool ps3eye_camera::start(info& args)
 
     volatile auto& ptr = *(ps3eye::shm*)shm.ptr();
     QString error;
+
+    // the settings dialog can keep the memory alive since the last time.
+    // don't mistake what's left there for a working camera.
+    ptr.out.timecode = 0;
+    ptr.out.error_string[0] = '\0';
 
     using mode = ps3eye::shm_in::mode;
 
@@ -248,9 +263,10 @@ bool ps3eye_camera::start(info& args)
         error = QString::fromLatin1((const char*)ptr.out.error_string,
                                     strnlen((const char*)ptr.out.error_string, sizeof(ptr.out.error_string)));
 
-    run_in_thread_async(qApp, [error = std::move(error)] {
-        dialog::show_open_failure_msgbox(error);
-    });
+    if (args.show_errors)
+        run_in_thread_async(qApp, [error = std::move(error)] {
+            dialog::show_open_failure_msgbox(error);
+        });
 
     return false;
 

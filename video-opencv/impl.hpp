@@ -8,6 +8,7 @@
 #pragma once
 
 #include "video/camera.hpp"
+#include "compat/timer.hpp"
 #include <optional>
 #include <opencv2/videoio.hpp>
 
@@ -55,9 +56,14 @@ static constexpr int video_capture_backend =
 
     bool get_frame_();
 
+    // how long a camera can take to send the first image after opening it
+    static constexpr double warm_up_time = 10; // seconds
+
     std::optional<cv::VideoCapture> cap;
     cv::Mat mat;
     frame frame_;
+    Timer opened_timer;
+    bool warming_up = false;
     int idx = -1;
 };
 

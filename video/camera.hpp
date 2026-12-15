@@ -56,6 +56,8 @@ struct OTR_VIDEO_EXPORT camera
         double dist_c[8] {};            // distortion coefficients
         bool use_mjpeg = false;
         int num_channels = channels_bgr;
+        // whether the user should be told when the camera can't be opened
+        bool show_errors = true;
     };
 
     camera();
@@ -98,7 +100,10 @@ namespace video
 {
 using camera_impl = impl::camera;
 
-OTR_VIDEO_EXPORT std::unique_ptr<camera_impl> make_camera(const QString& name);
+// falls back to any other camera if there's none with that name.
+// `actual_name' receives the name of the camera that was chosen.
+OTR_VIDEO_EXPORT std::unique_ptr<camera_impl> make_camera(const QString& name, QString* actual_name = nullptr);
+// returns null if there's no camera with that name
 OTR_VIDEO_EXPORT std::unique_ptr<camera_impl> make_camera_(const QString& name);
 
 OTR_VIDEO_EXPORT

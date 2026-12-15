@@ -1,5 +1,6 @@
 #include "impl.hpp"
 #include "compat/sleep.hpp"
+#include "compat/timer.hpp"
 #include "video-property-page.hpp"
 
 #ifdef __linux__
@@ -119,6 +120,9 @@ bool cam::start(info& args)
     if (!cap->isOpened())
         goto fail;
 
+    opened_timer.start();
+    warming_up = true;
+
     if (!get_frame_())
         goto fail;
 
@@ -134,9 +138,27 @@ bool cam::get_frame_()
     if (!is_open())
         return false;
 
+    Timer t;
+
     for (unsigned i = 0; i < 10; i++)
     {
-        if (cap->read(mat))
+        // With DirectShow, read() reports success and leaves an old image in
+        // place when no frame came within a second, even if the camera was
+        // unplugged. Only retrieve()'s return value tells. Go along with it
+        // for cameras slow to start, but only until the first real frame.
+        bool ok = false;
+
+        if (cap->grab())
+        {
+            ok = cap->retrieve(mat) && !mat.empty();
+
+            if (ok || opened_timer.elapsed_seconds() > warm_up_time)
+                warming_up = false;
+
+            ok |= warming_up && !mat.empty();
+        }
+
+        if (ok)
         {
             frame_.data = mat.data;
             frame_.width = mat.cols;
@@ -149,6 +171,11 @@ bool cam::get_frame_()
 
             return true;
         }
+
+        // each attempt can take a second by itself
+        if (!warming_up && t.elapsed_ms() > 500)
+            break;
+
         portable::sleep(50);
     }
 

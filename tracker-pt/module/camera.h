@@ -10,6 +10,7 @@
 #include "pt-api.hpp"
 #include "compat/timer.hpp"
 #include "video/camera.hpp"
+#include "video/reconnect-timer.hpp"
 
 #include <memory>
 
@@ -38,6 +39,8 @@ private:
     using camera = video::impl::camera;
 
     [[nodiscard]] bool get_frame_(cv::Mat& frame);
+    [[nodiscard]] bool start_device(camera& device, bool show_errors) const;
+    void reconnect();
 
     f dt_mean = 0, fov = 30;
     Timer t;
@@ -45,6 +48,8 @@ private:
     pt_camera_info cam_desired;
 
     std::unique_ptr<camera> cap;
+    QString device_name; // differs from the desired name if that one wasn't found
+    video::reconnect_timer reconnect_timer;
     pt_settings s;
 
     static constexpr f dt_eps = f{1}/256;

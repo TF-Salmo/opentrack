@@ -19,6 +19,7 @@
 #include "cv/video-widget.hpp"
 #include "options/options.hpp"
 #include "video/camera.hpp"
+#include "video/reconnect-timer.hpp"
 
 #include <QDialog>
 #include <QHBoxLayout>
@@ -147,11 +148,15 @@ public:
     std::tuple<cv::Size, double, double> stats() const;
 
     QMutex camera_mtx_;
-    std::unique_ptr<video::impl::camera> camera_;
+    std::unique_ptr<video::impl::camera> camera_; // null while disconnected
 
 private:
     bool detect();
     bool open_camera();
+    bool start_camera(video::impl::camera& camera, bool show_errors) const;
+    // Opens the same camera again after it stopped sending frames.
+    void reconnect_camera();
+    bool read_frame();
     void copy_frame(const video::frame& frame, cv::Mat& dest) const;
     static void maybe_load_onnxruntime_dynamically();
     bool load_and_initialize_model();
@@ -172,6 +177,9 @@ private:
     Ort::Env env_{ nullptr };
     std::optional<Localizer> localizer_;
     std::optional<PoseEstimator> poseestimator_;
+
+    QString opened_camera_name_;
+    video::reconnect_timer reconnect_timer_;
 
     cv::Mat frame_copy_ = {};
     ImagePyramid pyramid_ = {};

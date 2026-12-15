@@ -7,7 +7,10 @@
 
 #include "camera.h"
 #include "frame.hpp"
+#include "compat/sleep.hpp"
 #include <opencv2/core/mat.hpp>
+
+#include <QDebug>
 
 namespace pt_module {
 
@@ -47,6 +50,8 @@ Camera::result Camera::get_frame(pt_frame& frame_)
 
     if (new_frame)
     {
+        reconnect_timer.frame_received();
+
         const f dt = (f)t.elapsed_seconds();
         t.start();
 
@@ -67,7 +72,49 @@ Camera::result Camera::get_frame(pt_frame& frame_)
         return { true, cam_info };
     }
     else
+    {
+        if (reconnect_timer.should_reconnect())
+        {
+            frame = cv::Mat(); // refers to the old camera's memory
+            reconnect();
+        }
+        else
+            // without an open camera we get here immediately. don't spin.
+            portable::sleep(50);
+
         return { false, {} };
+    }
+}
+
+bool Camera::start_device(camera& device, bool show_errors) const
+{
+    camera::info info {};
+    info.fps = (int)cam_desired.fps;
+    info.width = cam_desired.res_x;
+    info.height = cam_desired.res_y;
+    info.use_mjpeg = cam_desired.use_mjpeg;
+    info.num_channels = s.blob_color == pt_color_hardware ? 1 : 3;
+    info.show_errors = show_errors;
+
+    return device.start(info);
+}
+
+void Camera::reconnect()
+{
+    // the device has to be closed before it can be opened again
+    cap = nullptr;
+
+    // null until it's plugged in. never switch to some other camera here.
+    auto device = video::make_camera_(device_name);
+
+    if (!device || !start_device(*device, false))
+        return;
+
+    qDebug() << "pt: camera reconnected" << device_name;
+
+    cap = std::move(device);
+    dt_mean = 0;
+    t.start();
 }
 
 bool Camera::start(const pt_settings& s)
@@ -94,19 +141,12 @@ bool Camera::start(const pt_settings& s)
             cam_desired.fov = fov;
             cam_desired.use_mjpeg = use_mjpeg;
 
-            cap = video::make_camera(name);
+            cap = video::make_camera(name, &device_name);
 
             if (!cap)
                 goto fail;
 
-            camera::info info {};
-            info.fps = fps;
-            info.width = res_x;
-            info.height = res_y;
-            info.use_mjpeg = use_mjpeg;
-            info.num_channels = s.blob_color == pt_color_hardware ? 1 : 3;
-
-            if (!cap->start(info))
+            if (!start_device(*cap, true))
                 goto fail;
 
             cam_info = pt_camera_info();
