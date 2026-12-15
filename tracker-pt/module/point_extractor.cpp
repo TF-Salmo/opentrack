@@ -83,7 +83,7 @@ namespace pt_module {
 
 PointExtractor::PointExtractor(const QString& module_name) : s(module_name)
 {
-    blobs.reserve(max_blobs);
+    blobs.reserve(max_candidates);
 }
 
 void PointExtractor::ensure_channel_buffers(const cv::Mat& orig_frame)
@@ -394,7 +394,7 @@ void PointExtractor::extract_points(const pt_frame& frame_,
                                std::pow(f(norm), f(1.1))/cnt,
                                rect);
 
-            if (idx >= max_blobs)
+            if (idx >= max_candidates)
                 goto end;
 
             // XXX we could go to the next scanline unless the points are really small.
@@ -408,9 +408,13 @@ end:
     const int W = frame_gray.cols;
     const int H = frame_gray.rows;
 
-    const unsigned sz = (unsigned)blobs.size();
-
     std::sort(blobs.begin(), blobs.end(), [](const blob& b1, const blob& b2) { return b2.brightness < b1.brightness; });
+
+    // Only now that all were looked at. Otherwise clutter at the top of the image hides our points.
+    if (blobs.size() > max_blobs)
+        blobs.erase(blobs.begin() + max_blobs, blobs.end());
+
+    const unsigned sz = (unsigned)blobs.size();
 
     for (idx = 0; idx < sz; ++idx)
     {

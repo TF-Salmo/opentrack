@@ -100,6 +100,8 @@ void Tracker_PT::run()
 
                 if (success)
                 {
+                    point_selector.prioritize(points);
+
                     int dynamic_pose_ms = s.dynamic_pose ? s.init_phase_timeout : 0;
 
                     point_tracker.track(points, PointModel(s), info, dynamic_pose_ms, filter, camera->deadzone_amount());

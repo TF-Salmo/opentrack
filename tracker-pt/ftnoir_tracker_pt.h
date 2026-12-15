@@ -11,6 +11,7 @@
 #include "api/plugin-api.hpp"
 #include "pt-api.hpp"
 #include "point_tracker.h"
+#include "point-selector.hpp"
 #include "cv/numeric.hpp"
 #include "video/video-widget.hpp"
 #include "point-filter.hpp"
@@ -51,6 +52,7 @@ private:
 
     pointer<pt_runtime_traits> traits;
 
+    pt_impl::PointSelector point_selector;
     PointTracker point_tracker;
 
     pt_settings s;

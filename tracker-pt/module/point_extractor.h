@@ -39,6 +39,8 @@ public:
 
 private:
     static constexpr int max_blobs = 16;
+    // Blobs are labeled in an 8-bit image where 255 means not labeled yet.
+    static constexpr int max_candidates = 254;
 
     pt_settings s;
 
