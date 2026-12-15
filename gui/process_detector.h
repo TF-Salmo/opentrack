@@ -24,6 +24,9 @@ struct OTR_GUI_EXPORT proc_detector_settings
     static QHash<QString, QString> split_process_names();
     static QString get_game_list();
     static void set_game_list(const QString& game_list);
+    // names shown to the user, by executable name
+    static QHash<QString, QString> get_game_names();
+    static void set_game_names(const QString& names);
     static bool is_enabled();
     static void set_is_enabled(bool enabled);
 };
@@ -35,7 +38,7 @@ class OTR_GUI_EXPORT process_detector final : public QWidget
     Ui_process_detector ui;
     proc_detector_settings s;
 
-    int add_row(const QString& exe_name = "...", const QString& profile = "");
+    int add_row(const QString& exe_name = "...", const QString& profile = "", const QString& game_name = "");
     void load_rows();
 public:
     process_detector(QWidget* parent = nullptr);

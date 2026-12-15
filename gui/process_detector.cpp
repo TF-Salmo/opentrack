@@ -31,6 +31,8 @@
 static constexpr auto RECORD_SEPARATOR = QChar(char(0x1e));  // RS ^]
 static constexpr auto UNIT_SEPARATOR = QChar(char(0x1f));    // US ^_
 
+enum column : int { col_game, col_exe, col_profile, col_browse };
+
 using namespace options;
 using namespace options::globals;
 
@@ -46,6 +48,15 @@ QString proc_detector_settings::get_game_list()
 {
     return with_global_settings_object([&](QSettings& settings) {
         return settings.value("executable-list").toString();
+    });
+}
+
+// kept apart from the executable list, so that other versions can still read the list
+void proc_detector_settings::set_game_names(const QString& names)
+{
+    with_global_settings_object([&](QSettings& settings) {
+        settings.setValue("executable-game-names", names);
+        mark_global_ini_modified();
     });
 }
 
@@ -68,9 +79,8 @@ void proc_detector_settings::set_is_enabled(bool enabled)
 #   pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
 
-QHash<QString, QString> proc_detector_settings::split_process_names()
+static QHash<QString, QString> split_pairs(const QString& str)
 {
-    QString str = get_game_list();
     constexpr auto split_flag =
 #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
         Qt::SkipEmptyParts;
@@ -96,6 +106,18 @@ QHash<QString, QString> proc_detector_settings::split_process_names()
     return ret;
 }
 
+QHash<QString, QString> proc_detector_settings::split_process_names()
+{
+    return split_pairs(get_game_list());
+}
+
+QHash<QString, QString> proc_detector_settings::get_game_names()
+{
+    return split_pairs(with_global_settings_object([&](QSettings& settings) {
+        return settings.value("executable-game-names").toString();
+    }));
+}
+
 void BrowseButton::browse()
 {
     QString dir_path = QFileInfo(ini_pathname()).absolutePath();
@@ -110,7 +132,7 @@ void BrowseButton::browse()
         twi->setText(filename);
 }
 
-int process_detector::add_row(QString const& exe_name, QString const& profile)
+int process_detector::add_row(QString const& exe_name, QString const& profile, QString const& game_name)
 {
     int i = ui.tableWidget->rowCount();
     ui.tableWidget->insertRow(i);
@@ -119,16 +141,17 @@ int process_detector::add_row(QString const& exe_name, QString const& profile)
     cb->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Maximum);
     cb->addItems(ini_list());
     cb->setCurrentText(ini_filename());
-    ui.tableWidget->setCellWidget(i, 1, cb);
+    ui.tableWidget->setCellWidget(i, col_profile, cb);
 
     QTableWidgetItem* twi = new QTableWidgetItem(exe_name);
-    ui.tableWidget->setItem(i, 0, twi);
+    ui.tableWidget->setItem(i, col_exe, twi);
+    ui.tableWidget->setItem(i, col_game, new QTableWidgetItem(game_name));
 
     {
         BrowseButton* b = new BrowseButton(twi);
         b->setText("...");
         QObject::connect(b, &BrowseButton::clicked, b, &BrowseButton::browse);
-        ui.tableWidget->setCellWidget(i, 2, b);
+        ui.tableWidget->setCellWidget(i, col_browse, b);
     }
 
     cb->setCurrentText(profile);
@@ -140,11 +163,15 @@ void process_detector::load_rows()
 {
     for (int k = ui.tableWidget->size().height() - 1; k >= 0; k--)
         ui.tableWidget->removeRow(k);
-    auto names = s.split_process_names();
-    auto keys = names.keys();
-    std::sort(keys.begin(), keys.end());
+    auto profiles = s.split_process_names();
+    auto names = s.get_game_names();
+    auto keys = profiles.keys();
+    std::sort(keys.begin(), keys.end(), [&](auto const& a, auto const& b) {
+        int x = names.value(a).compare(names.value(b), Qt::CaseInsensitive);
+        return x ? x < 0 : a < b;
+    });
     for (auto const& n : keys)
-        add_row(n, names[n]);
+        add_row(n, profiles[n], names.value(n));
 }
 
 process_detector::process_detector(QWidget* parent) : QWidget(parent)
@@ -166,19 +193,23 @@ process_detector::process_detector(QWidget* parent) : QWidget(parent)
 
 void process_detector::save()
 {
-    QString str;
+    QString str, names;
 
     for (int i = 0; i < ui.tableWidget->rowCount(); i++)
     {
-        auto exe = ui.tableWidget->item(i, 0)->text();
-        auto widget = qobject_cast<QComboBox*>(ui.tableWidget->cellWidget(i, 1));
+        auto exe = ui.tableWidget->item(i, col_exe)->text();
+        auto name = ui.tableWidget->item(i, col_game)->text().simplified()
+                        .remove(RECORD_SEPARATOR).remove(UNIT_SEPARATOR);
+        auto widget = qobject_cast<QComboBox*>(ui.tableWidget->cellWidget(i, col_profile));
         if (!widget)
             continue;
         auto profile = widget->currentText();
         str += RECORD_SEPARATOR + exe + UNIT_SEPARATOR + profile;
+        names += RECORD_SEPARATOR + exe + UNIT_SEPARATOR + name;
     }
 
     s.set_game_list(str);
+    s.set_game_names(names);
     s.set_is_enabled(ui.enabled->isChecked());
 }
 
@@ -208,7 +239,16 @@ void process_detector::detect()
 
     QStringList listed;
     for (int i = 0; i < ui.tableWidget->rowCount(); i++)
-        listed.append(ui.tableWidget->item(i, 0)->text());
+    {
+        const auto exe = ui.tableWidget->item(i, col_exe)->text();
+        listed.append(exe);
+
+        // name the games that were added by hand
+        if (auto* name = ui.tableWidget->item(i, col_game); name->text().isEmpty())
+            for (auto const& g : games)
+                if (!g.running && !g.exe.compare(exe, Qt::CaseInsensitive))
+                    name->setText(g.name);
+    }
 
     QDialog dlg(this);
     dlg.setWindowTitle(tr("Detect games"));
@@ -233,6 +273,7 @@ void process_detector::detect()
         auto text = g.running ? tr("Running now: %1 (%2)") : tr("%1 (%2)");
         auto* item = new QListWidgetItem(text.arg(g.name, g.exe), list);
         item->setData(Qt::UserRole, g.exe);
+        item->setData(Qt::UserRole + 1, g.name);
         item->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsUserCheckable);
         // running programs may be anything, so leave those to the user
         item->setCheckState(g.running ? Qt::Unchecked : Qt::Checked);
@@ -252,7 +293,7 @@ void process_detector::detect()
     for (int i = 0; i < list->count(); i++)
         if (auto* item = list->item(i); item->checkState() == Qt::Checked)
         {
-            add_row(item->data(Qt::UserRole).toString());
+            add_row(item->data(Qt::UserRole).toString(), {}, item->data(Qt::UserRole + 1).toString());
             added = true;
         }
 
