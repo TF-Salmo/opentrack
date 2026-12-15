@@ -73,14 +73,39 @@ jobs:
         #use-official: true
       if: matrix.os != 'ubuntu-latest'
 
+    - name: Install ONNX Runtime (Windows)
+      shell: pwsh
+      env:
+        ORT_VERSION: '1.23.2'
+        ORT_SHA256: '0b38df9af21834e41e73d602d90db5cb06dbd1ca618948b8f1d66d607ac9f3cd'
+      run: |
+        $name = "onnxruntime-win-x64-$env:ORT_VERSION"
+        $zip = "$env:RUNNER_TEMP/$name.zip"
+        Invoke-WebRequest "https://github.com/microsoft/onnxruntime/releases/download/v$env:ORT_VERSION/$name.zip" -OutFile $zip
+        if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $env:ORT_SHA256) { throw "checksum mismatch" }
+        Expand-Archive $zip -DestinationPath $env:RUNNER_TEMP
+        "ONNXRUNTIME_DIR=$("$env:RUNNER_TEMP/$name".Replace('\', '/'))" >> $env:GITHUB_ENV
+      if: matrix.os == 'windows-latest'
+
     - name: Configure
-      run: ${{matrix.cmake}} -GNinja -S ${{github.workspace}}/ -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DQt6_DIR="${{env.QT_ROOT_DIR}}/lib/cmake/Qt6" -DONNXRuntime_DIR=/usr/lib/cmake/onnxruntime
+      run: ${{matrix.cmake}} -GNinja -S ${{github.workspace}}/ -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DQt6_DIR="${{env.QT_ROOT_DIR}}/lib/cmake/Qt6" -DONNXRuntime_DIR="${{env.ONNXRUNTIME_DIR || '/usr/lib/cmake/onnxruntime'}}"
 
     - name: Build
       run: ${{matrix.cmake}} --build ${{github.workspace}}/build --config ${{env.BUILD_TYPE}} --target install
 
-#    - name: Upload build
-#      uses: actions/upload-artifact@v3
-#      with:
-#        name: buildoutput
-#        path: ${{github.workspace}}/build/
+    # modules with missing dependencies are skipped silently
+    - name: Check for the neuralnet tracker (Windows)
+      shell: pwsh
+      run: |
+        foreach ($f in 'opentrack.exe', 'modules/opentrack-tracker-neuralnet.dll', 'modules/onnxruntime.dll', 'modules/models/head-localizer.onnx') {
+          if (-not (Test-Path "build/install/$f")) { throw "missing $f" }
+        }
+      if: matrix.os == 'windows-latest'
+
+    - name: Upload build (Windows)
+      uses: actions/upload-artifact@v7
+      with:
+        name: opentrack-windows-x64
+        path: ${{github.workspace}}/build/install/
+        if-no-files-found: error
+      if: matrix.os == 'windows-latest'
