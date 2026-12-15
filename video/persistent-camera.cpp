@@ -81,12 +81,12 @@ std::tuple<frame, bool> persistent_camera::get_frame()
     {
         reopen();
         lost_timer.start();
-        return { {}, false };
+        return { frame{}, false };
     }
 
     // without a camera we get here immediately. don't spin.
     portable::sleep(retry_sleep_ms);
-    return { {}, false };
+    return { frame{}, false };
 }
 
 void persistent_camera::reopen()
