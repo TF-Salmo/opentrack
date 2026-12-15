@@ -37,6 +37,30 @@
 
 namespace pipeline_impl {
 
+#ifdef _WIN32
+// Starting with Windows 11, timeBeginPeriod() is ignored for a process whose
+// windows are all covered or minimized, which is the normal case when a game is
+// running. Sleep() then takes ~15.6 ms and the update rate falls from 250 Hz to
+// the system timer's 64 Hz. Ask for our timer requests to be always honored.
+//
+// Earlier systems never ignore the requests and don't know this flag: the call
+// fails there without side effects. Don't set other flags in the same call or
+// they'd fail along with it.
+static void set_honor_timer_resolution(bool value)
+{
+    // missing from SDKs prior to Windows 11
+    constexpr ULONG ignore_timer_resolution = 0x4;
+
+    PROCESS_POWER_THROTTLING_STATE state {};
+    state.Version = PROCESS_POWER_THROTTLING_CURRENT_VERSION;
+    // a zero control mask gives the decision back to the system
+    state.ControlMask = value ? ignore_timer_resolution : 0;
+    state.StateMask = 0;
+
+    (void)SetProcessInformation(GetCurrentProcess(), ProcessPowerThrottling, &state, sizeof(state));
+}
+#endif
+
 reltrans::reltrans() = default;
 
 void reltrans::on_center()
@@ -625,6 +649,7 @@ void pipeline::run()
     portable::set_curthread_name("tracking pipeline");
 
 #if defined _WIN32
+    set_honor_timer_resolution(true);
     const MMRESULT mmres = timeBeginPeriod(1);
 #endif
 
@@ -688,6 +713,7 @@ void pipeline::run()
 #if defined _WIN32
     if (mmres == 0)
         (void) timeEndPeriod(1);
+    set_honor_timer_resolution(false);
 #endif
 }
 
