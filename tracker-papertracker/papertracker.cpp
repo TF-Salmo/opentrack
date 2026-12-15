@@ -1259,7 +1259,7 @@ module_status PaperTracker::start_tracker(QFrame *videoframe)
     last_marker_height_cm = s.marker_height_cm;
     last_head_circumference_cm = s.head_circumference_cm;
 
-    start();
+    start(QThread::HighPriority);
 
     return status_ok();
 }

@@ -564,7 +564,7 @@ module_status NeuralNetTracker::start_tracker(QFrame* videoframe)
     layout_->addWidget(&*video_widget_);
     videoframe->setLayout(&*layout_);
     video_widget_->show();
-    start();
+    start(QThread::HighPriority);
     return status_ok();
 }
 

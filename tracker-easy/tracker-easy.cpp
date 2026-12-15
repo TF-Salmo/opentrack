@@ -861,8 +861,8 @@ namespace EasyTracker
         iTicker.connect(&iThread, SIGNAL(started()), SLOT(start()));
         iFpsTimer.start(); // Kick off our FPS counter
         iThread.setObjectName("EasyTrackerThread");
-        iThread.setPriority(QThread::HighPriority); // Do we really want that?
-        iThread.start();
+        // The priority can't be set before the thread is running
+        iThread.start(QThread::HighPriority);
 
         return {};
     }

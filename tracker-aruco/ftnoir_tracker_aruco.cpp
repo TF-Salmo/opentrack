@@ -91,7 +91,7 @@ module_status aruco_tracker::start_tracker(QFrame* videoframe)
     layout->addWidget(&*videoWidget);
     videoframe->setLayout(&*layout);
     videoWidget->show();
-    start();
+    start(QThread::HighPriority);
 
     return status_ok();
 }
