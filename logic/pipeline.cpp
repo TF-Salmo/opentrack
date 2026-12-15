@@ -38,26 +38,40 @@
 namespace pipeline_impl {
 
 #ifdef _WIN32
-// Starting with Windows 11, timeBeginPeriod() is ignored for a process whose
-// windows are all covered or minimized, which is the normal case when a game is
-// running. Sleep() then takes ~15.6 ms and the update rate falls from 250 Hz to
-// the system timer's 64 Hz. Ask for our timer requests to be always honored.
-//
-// Earlier systems never ignore the requests and don't know this flag: the call
-// fails there without side effects. Don't set other flags in the same call or
-// they'd fail along with it.
-static void set_honor_timer_resolution(bool value)
+static bool set_power_throttling(ULONG control_mask)
 {
+    PROCESS_POWER_THROTTLING_STATE state {};
+    state.Version = PROCESS_POWER_THROTTLING_CURRENT_VERSION;
+    state.ControlMask = control_mask;
+    state.StateMask = 0; // turn off whatever is in the control mask
+
+    return SetProcessInformation(GetCurrentProcess(), ProcessPowerThrottling, &state, sizeof(state));
+}
+
+// Windows saves power at the expense of processes in the background, which is
+// what we are when a game is running. Ask to be left alone.
+//
+// - The CPU can be made to run slower for us.
+// - Starting with Windows 11, timeBeginPeriod() is ignored for a process whose
+//   windows are all covered or minimized. Sleep() then takes ~15.6 ms and the
+//   update rate falls from 250 Hz to the system timer's 64 Hz.
+static void disable_power_throttling()
+{
+    constexpr ULONG execution_speed = PROCESS_POWER_THROTTLING_EXECUTION_SPEED;
     // missing from SDKs prior to Windows 11
     constexpr ULONG ignore_timer_resolution = 0x4;
 
-    PROCESS_POWER_THROTTLING_STATE state {};
-    state.Version = PROCESS_POWER_THROTTLING_CURRENT_VERSION;
-    // a zero control mask gives the decision back to the system
-    state.ControlMask = value ? ignore_timer_resolution : 0;
-    state.StateMask = 0;
+    // Set both in one call so that neither can undo the other. Windows 10
+    // doesn't know the second one and then rejects both. It always honors
+    // timeBeginPeriod() so the first one is enough there.
+    if (!set_power_throttling(execution_speed | ignore_timer_resolution))
+        (void)set_power_throttling(execution_speed);
+}
 
-    (void)SetProcessInformation(GetCurrentProcess(), ProcessPowerThrottling, &state, sizeof(state));
+static void restore_power_throttling()
+{
+    // a zero control mask gives the decision back to the system
+    (void)set_power_throttling(0);
 }
 #endif
 
@@ -611,7 +625,7 @@ void pipeline::run()
     portable::set_curthread_name("tracking pipeline");
 
 #if defined _WIN32
-    set_honor_timer_resolution(true);
+    disable_power_throttling();
     const MMRESULT mmres = timeBeginPeriod(1);
 #endif
 
@@ -675,7 +689,7 @@ void pipeline::run()
 #if defined _WIN32
     if (mmres == 0)
         (void) timeEndPeriod(1);
-    set_honor_timer_resolution(false);
+    restore_power_throttling();
 #endif
 }
 
