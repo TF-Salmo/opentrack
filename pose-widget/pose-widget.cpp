@@ -49,6 +49,7 @@ pose_widget::pose_widget(QWidget* parent) : QWidget(parent)
     p.end();
 
     mirror.setFocusPolicy(Qt::NoFocus);
+    mirror.setToolTip(tr("Flip this preview like a mirror. It doesn't change what the game gets."));
 }
 
 void pose_widget::present(double yaw, double pitch, double roll, double x, double y, double z)
