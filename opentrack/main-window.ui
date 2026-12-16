@@ -174,6 +174,9 @@
     </item>
     <item row="1" column="0">
      <widget class="QGroupBox" name="box_raw_headpose">
+      <property name="toolTip">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your head position as the tracker sees it, before centering, filtering and mapping.&lt;/p&gt;&lt;p&gt;X, Y and Z are in centimetres. Yaw, pitch and roll are in degrees.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
       <property name="minimumSize">
        <size>
         <width>316</width>
@@ -498,6 +501,9 @@
     </item>
     <item row="1" column="1">
      <widget class="QGroupBox" name="box_mapped_headpose">
+      <property name="toolTip">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The head position sent to the game, after centering, filtering and mapping.&lt;/p&gt;&lt;p&gt;X, Y and Z are in centimetres. Yaw, pitch and roll are in degrees.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
       <property name="minimumSize">
        <size>
         <width>316</width>
@@ -876,6 +882,9 @@
           </property>
           <item>
            <widget class="QToolButton" name="profile_button">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Create a new profile, or open the folder where profiles are kept.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="enabled">
              <bool>true</bool>
             </property>
@@ -907,6 +916,9 @@
           </item>
           <item>
            <widget class="QComboBox" name="iconcomboProfile">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose a profile. Each profile keeps its own settings, so you can have one for each game.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -947,6 +959,9 @@
           </property>
           <item>
            <widget class="QPushButton" name="btnShortcuts">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set keyboard shortcuts, centering, axis directions, game detection and other options.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Expanding" vsizetype="Minimum">
               <horstretch>0</horstretch>
@@ -970,6 +985,9 @@
           </item>
           <item>
            <widget class="QPushButton" name="btnEditCurves">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set how far the view turns and moves in the game for each head movement.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Expanding" vsizetype="Minimum">
               <horstretch>0</horstretch>
@@ -1029,6 +1047,9 @@
           </property>
           <item>
            <widget class="QToolButton" name="btnStartTracker">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Start tracking and send your head movement to the game.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
               <horstretch>0</horstretch>
@@ -1054,6 +1075,9 @@
           </item>
           <item>
            <widget class="QToolButton" name="btnStopTracker">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stop tracking.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="enabled">
              <bool>false</bool>
             </property>
@@ -1142,6 +1166,9 @@
           </property>
           <item row="0" column="0">
            <widget class="QComboBox" name="iconcomboTrackerSource">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose what tracks your head. For a plain webcam with nothing to wear, use the neuralnet tracker.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -1155,6 +1182,9 @@
           </item>
           <item row="0" column="1">
            <widget class="QToolButton" name="btnShowEngineControls">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Settings for the chosen input, such as which camera to use.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="enabled">
              <bool>true</bool>
             </property>
@@ -1211,6 +1241,9 @@
           </property>
           <item row="0" column="0">
            <widget class="QComboBox" name="iconcomboProtocol">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose how head movement reaches the game. For Windows games with TrackIR or FreeTrack support, use freetrack 2.0 Enhanced.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -1224,6 +1257,9 @@
           </item>
           <item row="0" column="1">
            <widget class="QToolButton" name="btnShowServerControls">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Settings for the chosen output.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="enabled">
              <bool>true</bool>
             </property>
@@ -1280,6 +1316,9 @@
           </property>
           <item row="0" column="0">
            <widget class="QComboBox" name="iconcomboFilter">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose how to smooth out shaking. More smoothing gives a steadier view, but the view lags further behind your head.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -1293,6 +1332,9 @@
           </item>
           <item row="0" column="1">
            <widget class="QToolButton" name="btnShowFilterControls">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Settings for the chosen filter, such as the amount of smoothing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="enabled">
              <bool>true</bool>
             </property>

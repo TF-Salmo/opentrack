@@ -48,6 +48,9 @@
      <layout class="QGridLayout" name="gridLayout_2">
       <item row="7" column="1">
        <widget class="QLabel" name="label_6">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Markers at a smaller angle than this to the camera are avoided when better ones are visible.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Preferred marker angle (minimum)</string>
         </property>
@@ -55,6 +58,9 @@
       </item>
       <item row="10" column="1">
        <widget class="QLabel" name="label_17">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How markers are separated from the background.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Auto (Continuous)&lt;/b&gt; keeps adjusting as the light changes.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Auto (Locked)&lt;/b&gt; finds good settings, then keeps them.&lt;/p&gt;&lt;p&gt;The others always use one method. Start with one of the Auto choices.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Contrast method</string>
         </property>
@@ -62,6 +68,9 @@
       </item>
       <item row="3" column="2">
        <widget class="QSpinBox" name="sbNumberOfMarkers">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How many printed markers you wear.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="minimum">
          <number>1</number>
         </property>
@@ -72,6 +81,9 @@
       </item>
       <item row="2" column="2">
        <widget class="QSpinBox" name="sbMarkerSize">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Width of one printed marker in millimetres. Measure the printout, because a wrong size makes distances wrong.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="suffix">
          <string> mm</string>
         </property>
@@ -82,6 +94,9 @@
       </item>
       <item row="9" column="2">
        <widget class="QSpinBox" name="sbMarkerMaximumAngle">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Markers at a larger angle than this to the camera are avoided when better ones are visible.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="suffix">
          <string> °</string>
         </property>
@@ -92,6 +107,9 @@
       </item>
       <item row="2" column="1">
        <widget class="QLabel" name="label_5">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Width of one printed marker in millimetres. Measure the printout, because a wrong size makes distances wrong.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Marker size</string>
         </property>
@@ -99,6 +117,9 @@
       </item>
       <item row="3" column="1">
        <widget class="QLabel" name="label_12">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How many printed markers you wear.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Number of markers</string>
         </property>
@@ -106,6 +127,9 @@
       </item>
       <item row="9" column="1">
        <widget class="QLabel" name="label_16">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Markers at a larger angle than this to the camera are avoided when better ones are visible.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Preferred marker angle (maximum)</string>
         </property>
@@ -113,6 +137,9 @@
       </item>
       <item row="7" column="2">
        <widget class="QSpinBox" name="sbMarkerMinimumAngle">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Markers at a smaller angle than this to the camera are avoided when better ones are visible.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="suffix">
          <string> °</string>
         </property>
@@ -122,10 +149,13 @@
        </widget>
       </item>
       <item row="1" column="2">
-       <widget class="QComboBox" name="cmbArucoDictionary"/>
+       <widget class="QComboBox" name="cmbArucoDictionary"><property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The kind of markers you printed. It must match them.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string></property></widget>
       </item>
       <item row="5" column="2">
        <widget class="QSpinBox" name="sbFirstMarkerID">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of your first marker. Only used when Marker IDs is Sequential.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="minimum">
          <number>0</number>
         </property>
@@ -136,19 +166,25 @@
       </item>
       <item row="4" column="1">
        <widget class="QLabel" name="label_18">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Any&lt;/b&gt;: use every marker of the chosen kind.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Sequential&lt;/b&gt;: use only markers numbered from the first marker ID onwards.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Marker IDs</string>
         </property>
        </widget>
       </item>
       <item row="4" column="2">
-       <widget class="QComboBox" name="cmbMarkerIDMode"/>
+       <widget class="QComboBox" name="cmbMarkerIDMode"><property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Any&lt;/b&gt;: use every marker of the chosen kind.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Sequential&lt;/b&gt;: use only markers numbered from the first marker ID onwards.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string></property></widget>
       </item>
       <item row="10" column="2">
-       <widget class="QComboBox" name="cmbArucoContrastMethod"/>
+       <widget class="QComboBox" name="cmbArucoContrastMethod"><property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How markers are separated from the background.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Auto (Continuous)&lt;/b&gt; keeps adjusting as the light changes.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Auto (Locked)&lt;/b&gt; finds good settings, then keeps them.&lt;/p&gt;&lt;p&gt;The others always use one method. Start with one of the Auto choices.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string></property></widget>
       </item>
       <item row="1" column="1">
        <widget class="QLabel" name="label_2">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The kind of markers you printed. It must match them.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Dictionary</string>
         </property>
@@ -156,6 +192,9 @@
       </item>
       <item row="5" column="1">
        <widget class="QLabel" name="label_13">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Number of your first marker. Only used when Marker IDs is Sequential.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>First marker ID</string>
         </property>
@@ -166,6 +205,9 @@
    </item>
    <item row="26" column="2">
     <widget class="QPushButton" name="btnHelp">
+     <property name="toolTip">
+      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show how to make and set up the markers.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+     </property>
      <property name="text">
       <string>Help</string>
      </property>
@@ -179,6 +221,9 @@
      <layout class="QGridLayout" name="gridLayout_3">
       <item row="0" column="0">
        <widget class="QLabel" name="label_3">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Distance around your head or hat where the markers are, in centimetres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Circumference</string>
         </property>
@@ -186,6 +231,9 @@
       </item>
       <item row="2" column="0">
        <widget class="QLabel" name="label_4">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Height from the point your head turns around up to the markers, in centimetres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Head joint to marker distance</string>
         </property>
@@ -193,6 +241,9 @@
       </item>
       <item row="0" column="1">
        <widget class="QDoubleSpinBox" name="sbHeadCircumference">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Distance around your head or hat where the markers are, in centimetres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="suffix">
          <string> cm</string>
         </property>
@@ -203,6 +254,9 @@
       </item>
       <item row="2" column="1">
        <widget class="QDoubleSpinBox" name="sbMarkerHeight">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Height from the point your head turns around up to the markers, in centimetres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="suffix">
          <string> cm</string>
         </property>
@@ -221,10 +275,13 @@
      </property>
      <layout class="QGridLayout" name="gridLayout_4">
       <item row="0" column="1">
-       <widget class="QComboBox" name="cmbCameraName"/>
+       <widget class="QComboBox" name="cmbCameraName"><property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the camera to track with. If tracking is running, stop and start it after changing this.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string></property></widget>
       </item>
       <item row="1" column="0">
        <widget class="QLabel" name="label_8">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Picture width to ask the camera for.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Width</string>
         </property>
@@ -232,6 +289,9 @@
       </item>
       <item row="0" column="0">
        <widget class="QLabel" name="label_7">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the camera to track with. If tracking is running, stop and start it after changing this.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Camera name</string>
         </property>
@@ -239,6 +299,9 @@
       </item>
       <item row="2" column="0">
        <widget class="QLabel" name="label">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Picture height to ask the camera for.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Height</string>
         </property>
@@ -246,6 +309,9 @@
       </item>
       <item row="2" column="1">
        <widget class="QSpinBox" name="sbFrameHeight">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Picture height to ask the camera for.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="suffix">
          <string> px</string>
         </property>
@@ -259,6 +325,9 @@
       </item>
       <item row="3" column="0">
        <widget class="QLabel" name="label_10">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frame rate to ask the camera for. Higher means smoother, quicker tracking, but the camera may not support every rate.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>FPS</string>
         </property>
@@ -266,6 +335,9 @@
       </item>
       <item row="6" column="0">
        <widget class="QLabel" name="label_9">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ask the camera for compressed (MJPEG) video. Many USB webcams need this to reach their full frame rate. Turn it off if the picture looks blocky or does not appear.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Use MJPEG</string>
         </property>
@@ -273,6 +345,9 @@
       </item>
       <item row="7" column="0">
        <widget class="QLabel" name="label_11">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Open the camera driver's own settings, such as exposure, gain and focus. Not every camera has them.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Settings (when available)</string>
         </property>
@@ -280,6 +355,9 @@
       </item>
       <item row="3" column="1">
        <widget class="QSpinBox" name="sbFPS">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frame rate to ask the camera for. Higher means smoother, quicker tracking, but the camera may not support every rate.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="suffix">
          <string> Hz</string>
         </property>
@@ -290,6 +368,9 @@
       </item>
       <item row="7" column="1">
        <widget class="QPushButton" name="btnCameraSettings">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Open the camera driver's own settings, such as exposure, gain and focus. Not every camera has them.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Open</string>
         </property>
@@ -297,6 +378,9 @@
       </item>
       <item row="5" column="0">
        <widget class="QLabel" name="label_14">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use only the middle of the picture. 100% uses all of it. Zooming in helps if you sit far away, but you must stay near the middle.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Zoom</string>
         </property>
@@ -304,6 +388,9 @@
       </item>
       <item row="5" column="1">
        <widget class="QSpinBox" name="sbZoom">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use only the middle of the picture. 100% uses all of it. Zooming in helps if you sit far away, but you must stay near the middle.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="suffix">
          <string>%</string>
         </property>
@@ -317,6 +404,9 @@
       </item>
       <item row="1" column="1">
        <widget class="QSpinBox" name="sbFrameWidth">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Picture width to ask the camera for.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="suffix">
          <string> px</string>
         </property>
@@ -327,6 +417,9 @@
       </item>
       <item row="6" column="1">
        <widget class="QCheckBox" name="cbUseMJPEG">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ask the camera for compressed (MJPEG) video. Many USB webcams need this to reach their full frame rate. Turn it off if the picture looks blocky or does not appear.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string/>
         </property>
@@ -334,6 +427,9 @@
       </item>
       <item row="4" column="1">
        <widget class="QSpinBox" name="sbFOV">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The camera's field of view, measured corner to corner. A wrong value makes distances wrong. Check the camera's specifications.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="maximum">
          <number>180</number>
         </property>
@@ -341,6 +437,9 @@
       </item>
       <item row="4" column="0">
        <widget class="QLabel" name="label_15">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The camera's field of view, measured corner to corner. A wrong value makes distances wrong. Check the camera's specifications.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Diagonal FOV</string>
         </property>

@@ -41,6 +41,9 @@
      <layout class="QGridLayout" name="gridLayout">
       <item row="0" column="0">
        <widget class="QLabel" name="label">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The headset, controller or tracker to follow.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
           <horstretch>1</horstretch>
@@ -54,6 +57,9 @@
       </item>
       <item row="0" column="1">
        <widget class="QComboBox" name="device">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The headset, controller or tracker to follow.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
           <horstretch>8</horstretch>
@@ -64,6 +70,9 @@
       </item>
       <item row="1" column="0">
        <widget class="QLabel" name="labelCalibration">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Work out where the device sits compared with the center of your head. Use this if turning your head also moves the view sideways.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Calibration</string>
         </property>
@@ -73,6 +82,9 @@
        <layout class="QHBoxLayout" name="calibrationLayout">
         <item>
          <widget class="QPushButton" name="runCalibration">
+          <property name="toolTip">
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Work out where the device sits compared with the center of your head. Use this if turning your head also moves the view sideways.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
           <property name="text">
            <string>Calibration wizard…</string>
           </property>
@@ -80,6 +92,9 @@
         </item>
         <item>
          <widget class="QPushButton" name="clearCalibration">
+          <property name="toolTip">
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Delete the saved calibration.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
           <property name="text">
            <string>Clear</string>
           </property>

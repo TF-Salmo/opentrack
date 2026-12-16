@@ -87,6 +87,9 @@
           </property>
           <item row="0" column="1">
            <widget class="QComboBox" name="cbSerialPort">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The serial (COM) port the Arduino is connected to.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
               <horstretch>6</horstretch>
@@ -112,6 +115,9 @@
           </item>
           <item row="0" column="0">
            <widget class="QLabel" name="label_5">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The serial (COM) port the Arduino is connected to.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>3</horstretch>
@@ -134,6 +140,9 @@
        </item>
        <item>
         <widget class="QPushButton" name="btnZero">
+         <property name="toolTip">
+          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send the Zero command to the Arduino, to set its new center.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+         </property>
          <property name="enabled">
           <bool>false</bool>
          </property>
@@ -150,6 +159,9 @@
        </item>
        <item>
         <widget class="QPushButton" name="btnReset">
+         <property name="toolTip">
+          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send the Reset command to the Arduino.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+         </property>
          <property name="enabled">
           <bool>false</bool>
          </property>
@@ -175,14 +187,14 @@
          <layout class="QGridLayout" name="gridLayout_6">
           <item row="2" column="2">
            <widget class="QComboBox" name="cb_pitch">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which sensor axis to use for pitch (looking up and down).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>7</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Associate Axis</string>
             </property>
             <item>
              <property name="text">
@@ -203,14 +215,14 @@
           </item>
           <item row="1" column="1">
            <widget class="QCheckBox" name="chkEnableYaw">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use yaw (turning left and right). When not ticked, this axis stays still.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="maximumSize">
              <size>
               <width>20</width>
               <height>16777215</height>
              </size>
-            </property>
-            <property name="toolTip">
-             <string>Enable Axis</string>
             </property>
             <property name="layoutDirection">
              <enum>Qt::LeftToRight</enum>
@@ -222,14 +234,14 @@
           </item>
           <item row="4" column="1">
            <widget class="QCheckBox" name="chkEnableX">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use X (moving left and right). When not ticked, this axis stays still.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="maximumSize">
              <size>
               <width>20</width>
               <height>16777215</height>
              </size>
-            </property>
-            <property name="toolTip">
-             <string>Enable Axis</string>
             </property>
             <property name="layoutDirection">
              <enum>Qt::LeftToRight</enum>
@@ -241,6 +253,9 @@
           </item>
           <item row="2" column="0">
            <widget class="QLabel" name="label_pitch">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which sensor axis to use for pitch (looking up and down).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>3</horstretch>
@@ -254,6 +269,9 @@
           </item>
           <item row="0" column="1">
            <widget class="QLabel" name="label">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turn an axis on or off.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="text">
              <string>Enable</string>
             </property>
@@ -261,14 +279,14 @@
           </item>
           <item row="2" column="1">
            <widget class="QCheckBox" name="chkEnablePitch">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use pitch (looking up and down). When not ticked, this axis stays still.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="maximumSize">
              <size>
               <width>20</width>
               <height>16777215</height>
              </size>
-            </property>
-            <property name="toolTip">
-             <string>Enable Axis</string>
             </property>
             <property name="layoutDirection">
              <enum>Qt::LeftToRight</enum>
@@ -280,6 +298,9 @@
           </item>
           <item row="1" column="0">
            <widget class="QLabel" name="label_yaw">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which sensor axis to use for yaw (turning left and right).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>3</horstretch>
@@ -293,6 +314,9 @@
           </item>
           <item row="0" column="3">
            <widget class="QLabel" name="label_3">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Reverse an axis.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="text">
              <string>Invert</string>
             </property>
@@ -300,6 +324,9 @@
           </item>
           <item row="5" column="0">
            <widget class="QLabel" name="label_y">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which sensor axis to use for Y (moving up and down).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>3</horstretch>
@@ -313,14 +340,14 @@
           </item>
           <item row="3" column="3">
            <widget class="QCheckBox" name="chkInvertRoll">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Reverse roll (tilting towards a shoulder). Use this if the view goes the wrong way.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="maximumSize">
              <size>
               <width>20</width>
               <height>16777215</height>
              </size>
-            </property>
-            <property name="toolTip">
-             <string>Invert Axis</string>
             </property>
             <property name="layoutDirection">
              <enum>Qt::LeftToRight</enum>
@@ -335,6 +362,9 @@
           </item>
           <item row="4" column="0">
            <widget class="QLabel" name="label_x">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which sensor axis to use for X (moving left and right).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>3</horstretch>
@@ -348,14 +378,14 @@
           </item>
           <item row="5" column="3">
            <widget class="QCheckBox" name="chkInvertY">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Reverse Y (moving up and down). Use this if the view goes the wrong way.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="maximumSize">
              <size>
               <width>20</width>
               <height>16777215</height>
              </size>
-            </property>
-            <property name="toolTip">
-             <string>Invert Axis</string>
             </property>
             <property name="layoutDirection">
              <enum>Qt::LeftToRight</enum>
@@ -370,14 +400,14 @@
           </item>
           <item row="6" column="3">
            <widget class="QCheckBox" name="chkInvertZ">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Reverse Z (leaning in and out). Use this if the view goes the wrong way.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="maximumSize">
              <size>
               <width>20</width>
               <height>16777215</height>
              </size>
-            </property>
-            <property name="toolTip">
-             <string>Invert Axis</string>
             </property>
             <property name="layoutDirection">
              <enum>Qt::LeftToRight</enum>
@@ -392,14 +422,14 @@
           </item>
           <item row="6" column="2">
            <widget class="QComboBox" name="cb_z">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which sensor axis to use for Z (leaning in and out).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>7</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Associate Axis</string>
             </property>
             <item>
              <property name="text">
@@ -420,14 +450,14 @@
           </item>
           <item row="6" column="1">
            <widget class="QCheckBox" name="chkEnableZ">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use Z (leaning in and out). When not ticked, this axis stays still.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="maximumSize">
              <size>
               <width>20</width>
               <height>16777215</height>
              </size>
-            </property>
-            <property name="toolTip">
-             <string>Enable Axis</string>
             </property>
             <property name="layoutDirection">
              <enum>Qt::LeftToRight</enum>
@@ -439,14 +469,14 @@
           </item>
           <item row="5" column="2">
            <widget class="QComboBox" name="cb_y">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which sensor axis to use for Y (moving up and down).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>7</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Associate Axis</string>
             </property>
             <item>
              <property name="text">
@@ -467,6 +497,9 @@
           </item>
           <item row="3" column="0">
            <widget class="QLabel" name="label_roll">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which sensor axis to use for roll (tilting towards a shoulder).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>3</horstretch>
@@ -480,14 +513,14 @@
           </item>
           <item row="4" column="3">
            <widget class="QCheckBox" name="chkInvertX">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Reverse X (moving left and right). Use this if the view goes the wrong way.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="maximumSize">
              <size>
               <width>20</width>
               <height>16777215</height>
              </size>
-            </property>
-            <property name="toolTip">
-             <string>Invert Axis</string>
             </property>
             <property name="layoutDirection">
              <enum>Qt::LeftToRight</enum>
@@ -502,14 +535,14 @@
           </item>
           <item row="4" column="2">
            <widget class="QComboBox" name="cb_x">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which sensor axis to use for X (moving left and right).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>7</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Associate Axis</string>
             </property>
             <item>
              <property name="text">
@@ -530,14 +563,14 @@
           </item>
           <item row="2" column="3">
            <widget class="QCheckBox" name="chkInvertPitch">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Reverse pitch (looking up and down). Use this if the view goes the wrong way.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="maximumSize">
              <size>
               <width>20</width>
               <height>16777215</height>
              </size>
-            </property>
-            <property name="toolTip">
-             <string>Invert Axis</string>
             </property>
             <property name="layoutDirection">
              <enum>Qt::LeftToRight</enum>
@@ -552,6 +585,9 @@
           </item>
           <item row="6" column="0">
            <widget class="QLabel" name="label_z">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which sensor axis to use for Z (leaning in and out).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>3</horstretch>
@@ -565,14 +601,14 @@
           </item>
           <item row="3" column="2">
            <widget class="QComboBox" name="cb_roll">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which sensor axis to use for roll (tilting towards a shoulder).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>7</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Associate Axis</string>
             </property>
             <item>
              <property name="text">
@@ -593,14 +629,14 @@
           </item>
           <item row="3" column="1">
            <widget class="QCheckBox" name="chkEnableRoll">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use roll (tilting towards a shoulder). When not ticked, this axis stays still.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="maximumSize">
              <size>
               <width>20</width>
               <height>16777215</height>
              </size>
-            </property>
-            <property name="toolTip">
-             <string>Enable Axis</string>
             </property>
             <property name="layoutDirection">
              <enum>Qt::LeftToRight</enum>
@@ -615,14 +651,14 @@
           </item>
           <item row="5" column="1">
            <widget class="QCheckBox" name="chkEnableY">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use Y (moving up and down). When not ticked, this axis stays still.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="maximumSize">
              <size>
               <width>20</width>
               <height>16777215</height>
              </size>
-            </property>
-            <property name="toolTip">
-             <string>Enable Axis</string>
             </property>
             <property name="layoutDirection">
              <enum>Qt::LeftToRight</enum>
@@ -634,14 +670,14 @@
           </item>
           <item row="1" column="3">
            <widget class="QCheckBox" name="chkInvertYaw">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Reverse yaw (turning left and right). Use this if the view goes the wrong way.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="maximumSize">
              <size>
               <width>20</width>
               <height>16777215</height>
              </size>
-            </property>
-            <property name="toolTip">
-             <string>Invert Axis</string>
             </property>
             <property name="layoutDirection">
              <enum>Qt::LeftToRight</enum>
@@ -656,14 +692,14 @@
           </item>
           <item row="1" column="2">
            <widget class="QComboBox" name="cb_yaw">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which sensor axis to use for yaw (turning left and right).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>7</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Associate Axis</string>
             </property>
             <item>
              <property name="text">
@@ -684,6 +720,9 @@
           </item>
           <item row="0" column="2">
            <widget class="QLabel" name="label_2">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which sensor axis to use.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="text">
              <string>Axis</string>
             </property>
@@ -709,6 +748,9 @@
          <layout class="QGridLayout" name="gridLayout_3">
           <item row="0" column="0">
            <widget class="QLabel" name="lab_tps">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frames received from the Arduino each second.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="minimumSize">
              <size>
               <width>31</width>
@@ -721,9 +763,6 @@
               <height>20</height>
              </size>
             </property>
-            <property name="toolTip">
-             <string>Trame per seconde</string>
-            </property>
             <property name="text">
              <string>tps</string>
             </property>
@@ -731,6 +770,9 @@
           </item>
           <item row="0" column="1">
            <widget class="QLabel" name="lab_vtps">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frames received from the Arduino each second.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="minimumSize">
              <size>
               <width>31</width>
@@ -826,6 +868,9 @@
          <layout class="QGridLayout" name="gridLayout">
           <item row="1" column="0">
            <widget class="QLabel" name="lab_cmd_init">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text sent to set up the Arduino.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>3</horstretch>
@@ -839,6 +884,9 @@
           </item>
           <item row="3" column="0">
            <widget class="QLabel" name="lab_cmd_start">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text sent to make the Arduino start sending data.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>3</horstretch>
@@ -852,45 +900,48 @@
           </item>
           <item row="3" column="1">
            <widget class="QLineEdit" name="le_cmd_start">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text sent to make the Arduino start sending data.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
               <horstretch>6</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Command for Start send sequence</string>
             </property>
            </widget>
           </item>
           <item row="1" column="1">
            <widget class="QLineEdit" name="le_cmd_init">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text sent to set up the Arduino.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
               <horstretch>6</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Command for Initialising Arduino</string>
             </property>
            </widget>
           </item>
           <item row="5" column="1">
            <widget class="QLineEdit" name="le_cmd_stop">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text sent to make the Arduino stop sending data.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
               <horstretch>6</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
             </property>
-            <property name="toolTip">
-             <string>Command for Stop send sequence</string>
-            </property>
            </widget>
           </item>
           <item row="6" column="0">
            <widget class="QLabel" name="lab_cmd_center">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text sent when you use the Center shortcut.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>3</horstretch>
@@ -904,6 +955,9 @@
           </item>
           <item row="5" column="0">
            <widget class="QLabel" name="lab_cmd_stop">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text sent to make the Arduino stop sending data.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>3</horstretch>
@@ -917,6 +971,9 @@
           </item>
           <item row="8" column="0">
            <widget class="QLabel" name="lab_cmd_reset">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text sent by the Reset button.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>3</horstretch>
@@ -930,32 +987,35 @@
           </item>
           <item row="6" column="1">
            <widget class="QLineEdit" name="le_cmd_center">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text sent when you use the Center shortcut.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
               <horstretch>6</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Command for read Center  Gyro arduino</string>
             </property>
            </widget>
           </item>
           <item row="8" column="1">
            <widget class="QLineEdit" name="le_cmd_reset">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text sent by the Reset button.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
               <horstretch>6</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
             </property>
-            <property name="toolTip">
-             <string>Command for Reset Arduino</string>
-            </property>
            </widget>
           </item>
           <item row="7" column="0">
            <widget class="QLabel" name="lab_cmd_zero">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text sent by the Zero button.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>3</horstretch>
@@ -969,14 +1029,14 @@
           </item>
           <item row="7" column="1">
            <widget class="QLineEdit" name="le_cmd_zero">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text sent by the Zero button.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
               <horstretch>6</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Command for reset Center  Gyro arduino</string>
             </property>
            </widget>
           </item>
@@ -1003,6 +1063,9 @@ p, li { white-space: pre-wrap; }
           </item>
           <item row="7" column="2">
            <widget class="QSpinBox" name="spb_Fps">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The frame rate your Arduino sketch sends at. opentrack uses it to avoid wasting processor time.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
               <horstretch>0</horstretch>
@@ -1014,9 +1077,6 @@ p, li { white-space: pre-wrap; }
               <width>51</width>
               <height>19</height>
              </size>
-            </property>
-            <property name="toolTip">
-             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Indicate at opentrack speed sketch  FPS to adjust CPU &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
             </property>
             <property name="minimum">
              <number>10</number>
@@ -1138,6 +1198,9 @@ p, li { white-space: pre-wrap; }
          <layout class="QGridLayout" name="gridLayout_8">
           <item row="3" column="1">
            <widget class="QComboBox" name="QCB_Serial_stopBits">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stop bits after each character. Arduino uses 1 unless your sketch changes it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>0</horstretch>
@@ -1148,6 +1211,9 @@ p, li { white-space: pre-wrap; }
           </item>
           <item row="4" column="0">
            <widget class="QLabel" name="flowControlLabel">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How the two sides pause each other. Normally none.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="text">
              <string>Flow control</string>
             </property>
@@ -1155,6 +1221,9 @@ p, li { white-space: pre-wrap; }
           </item>
           <item row="0" column="0">
            <widget class="QLabel" name="baudRateLabel">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Connection speed. It must match the one in your Arduino sketch.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="text">
              <string>BaudRate:</string>
             </property>
@@ -1162,6 +1231,9 @@ p, li { white-space: pre-wrap; }
           </item>
           <item row="2" column="1">
            <widget class="QComboBox" name="QCB_Serial_parity">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Error checking bit. Arduino uses none unless your sketch changes it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>0</horstretch>
@@ -1172,6 +1244,9 @@ p, li { white-space: pre-wrap; }
           </item>
           <item row="1" column="0">
            <widget class="QLabel" name="dataBitsLabel">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Data bits in each character. Arduino uses 8 unless your sketch changes it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="text">
              <string>Data bits</string>
             </property>
@@ -1179,6 +1254,9 @@ p, li { white-space: pre-wrap; }
           </item>
           <item row="3" column="0">
            <widget class="QLabel" name="stopBitsLabel">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stop bits after each character. Arduino uses 1 unless your sketch changes it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="text">
              <string>Stop bits</string>
             </property>
@@ -1186,6 +1264,9 @@ p, li { white-space: pre-wrap; }
           </item>
           <item row="0" column="1">
            <widget class="QComboBox" name="QCB_Serial_baudRate">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Connection speed. It must match the one in your Arduino sketch.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>0</horstretch>
@@ -1196,6 +1277,9 @@ p, li { white-space: pre-wrap; }
           </item>
           <item row="2" column="0">
            <widget class="QLabel" name="parityLabel">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Error checking bit. Arduino uses none unless your sketch changes it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="text">
              <string>Parity</string>
             </property>
@@ -1203,6 +1287,9 @@ p, li { white-space: pre-wrap; }
           </item>
           <item row="1" column="1">
            <widget class="QComboBox" name="QCB_Serial_dataBits">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Data bits in each character. Arduino uses 8 unless your sketch changes it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>0</horstretch>
@@ -1213,6 +1300,9 @@ p, li { white-space: pre-wrap; }
           </item>
           <item row="4" column="1">
            <widget class="QComboBox" name="QCB_Serial_flowControl">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How the two sides pause each other. Normally none.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>0</horstretch>
@@ -1223,6 +1313,9 @@ p, li { white-space: pre-wrap; }
           </item>
           <item row="5" column="0">
            <widget class="QLabel" name="label_6">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turn on the DTR signal when connecting. Many Arduino boards restart when this changes, and some need it to send data.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="text">
              <string>DTR</string>
             </property>
@@ -1230,6 +1323,9 @@ p, li { white-space: pre-wrap; }
           </item>
           <item row="5" column="1">
            <widget class="QCheckBox" name="QCB_Serial_dtr">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turn on the DTR signal when connecting. Many Arduino boards restart when this changes, and some need it to send data.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
               <horstretch>0</horstretch>
@@ -1284,6 +1380,9 @@ p, li { white-space: pre-wrap; }
        </item>
        <item row="0" column="1" rowspan="2" colspan="2">
         <widget class="QPushButton" name="btn_icone">
+         <property name="toolTip">
+          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show information about the serial port in the box below.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+         </property>
          <property name="autoFillBackground">
           <bool>false</bool>
          </property>
@@ -1330,6 +1429,9 @@ p, li { white-space: pre-wrap; }
        </item>
        <item row="3" column="0" colspan="2">
         <widget class="QLineEdit" name="lineSend">
+         <property name="toolTip">
+          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Type a command for the Arduino, then press Enter or Send.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+         </property>
          <property name="inputMask">
           <string notr="true"/>
          </property>
@@ -1340,6 +1442,9 @@ p, li { white-space: pre-wrap; }
        </item>
        <item row="3" column="2">
         <widget class="QPushButton" name="btnSend">
+         <property name="toolTip">
+          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send the typed command to the Arduino.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+         </property>
          <property name="text">
           <string>Send</string>
          </property>
@@ -1347,6 +1452,9 @@ p, li { white-space: pre-wrap; }
        </item>
        <item row="4" column="0" colspan="3">
         <widget class="QPlainTextEdit" name="pteINFO">
+         <property name="toolTip">
+          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Messages to and from the Arduino.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+         </property>
          <property name="contextMenuPolicy">
           <enum>Qt::ActionsContextMenu</enum>
          </property>
@@ -1370,7 +1478,7 @@ p, li { white-space: pre-wrap; }
        <item row="2" column="0" colspan="3">
         <widget class="QCheckBox" name="chkEnableLogging">
          <property name="toolTip">
-          <string>Disable when not in use, will have a performance impact</string>
+          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Write serial data to a file for troubleshooting. Turn it off when you do not need it, because it slows tracking.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
          </property>
          <property name="text">
           <string>Enable logging to diagnostic file</string>

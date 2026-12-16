@@ -77,6 +77,9 @@
             </property>
             <item row="0" column="0">
               <widget class="QLabel" name="label_ip">
+               <property name="toolTip">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The network address of the glasses. Normally leave this as it is.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
                 <property name="text">
                   <string>IP Address</string>
                 </property>
@@ -84,6 +87,9 @@
             </item>
             <item row="0" column="1">
               <widget class="QLineEdit" name="lineEditIPAddress">
+               <property name="toolTip">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The network address of the glasses. Normally leave this as it is.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
                 <property name="text">
                   <string>169.254.2.1</string>
                 </property>
@@ -94,6 +100,9 @@
             </item>
             <item row="1" column="0">
               <widget class="QLabel" name="label_port">
+               <property name="toolTip">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The network port of the glasses. Normally leave this as it is.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
                 <property name="text">
                   <string>TCP Port</string>
                 </property>
@@ -101,6 +110,9 @@
             </item>
             <item row="1" column="1">
               <widget class="QSpinBox" name="spinPortNumber">
+               <property name="toolTip">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The network port of the glasses. Normally leave this as it is.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
                 <property name="minimum">
                   <number>1</number>
                 </property>
@@ -114,21 +126,21 @@
             </item>
             <item row="2" column="0">
               <widget class="QLabel" name="label_use_fusion_offset">
+               <property name="toolTip">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Correct for the gyroscope's own small error, to reduce drift.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
                 <property name="text">
                   <string>Fusion Offset enable </string>
-                </property>
-                <property name="toolTip">
-                  <string>Enable fusion offset algorithm for gyroscope data</string>
                 </property>
               </widget>
             </item>
             <item row="2" column="1">
               <widget class="QCheckBox" name="checkBoxUseFusionOffset">
+               <property name="toolTip">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Correct for the gyroscope's own small error, to reduce drift.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
                 <property name="text">
                   <string></string>
-                </property>
-                <property name="toolTip">
-                  <string>Enable fusion offset algorithm for gyroscope data</string>
                 </property>
               </widget>
             </item>
@@ -180,6 +192,9 @@
             </property>
             <item row="0" column="0">
               <widget class="QLabel" name="label_g_constant">
+               <property name="toolTip">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Strength of gravity used to scale the sensor. Normally leave this as it is.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
                 <property name="text">
                   <string>Gravity Constant (m/s²)</string>
                 </property>
@@ -187,6 +202,9 @@
             </item>
             <item row="0" column="1">
               <widget class="QDoubleSpinBox" name="spinGConstant">
+               <property name="toolTip">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Strength of gravity used to scale the sensor. Normally leave this as it is.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
                 <property name="decimals">
                   <number>5</number>
                 </property>
@@ -209,6 +227,9 @@
             </item>
             <item row="1" column="0">
               <widget class="QLabel" name="label_header_value">
+               <property name="toolTip">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Marks the start of each data packet. Only change this if a firmware update stops tracking.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
                 <property name="text">
                   <string>Header Value (hex)</string>
                 </property>
@@ -216,6 +237,9 @@
             </item>
             <item row="1" column="1">
               <widget class="QLineEdit" name="lineEditHeaderValue">
+               <property name="toolTip">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Marks the start of each data packet. Only change this if a firmware update stops tracking.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
                 <property name="text">
                   <string>283600000080</string>
                 </property>
@@ -226,6 +250,9 @@
             </item>
             <item row="2" column="0">
               <widget class="QLabel" name="label_data_type_value">
+               <property name="toolTip">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Marks sensor data in each packet. Only change this if a firmware update stops tracking.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
                 <property name="text">
                   <string>Sensors data marker (hex)</string>
                 </property>
@@ -233,6 +260,9 @@
             </item>
             <item row="2" column="1">
               <widget class="QLineEdit" name="lineEditDataTypeValue">
+               <property name="toolTip">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Marks sensor data in each packet. Only change this if a firmware update stops tracking.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
                 <property name="text">
                   <string>00401f000040</string>
                 </property>

@@ -38,6 +38,9 @@
      <layout class="QHBoxLayout" name="horizontalLayout">
       <item>
        <widget class="QLabel" name="label_5">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How many times a second to read the sensor.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
           <horstretch>0</horstretch>
@@ -51,6 +54,9 @@
       </item>
       <item>
        <widget class="QSpinBox" name="freq">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How many times a second to read the sensor.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="minimum">
          <number>1</number>
         </property>
@@ -70,6 +76,9 @@
      <layout class="QGridLayout" name="gridLayout">
       <item row="0" column="0" rowspan="2">
        <widget class="QLabel" name="label">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which rotation from the sensor to use as yaw. Change it if the sensor is mounted a different way round.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>output yaw</string>
         </property>
@@ -77,6 +86,9 @@
       </item>
       <item row="0" column="1">
        <widget class="QComboBox" name="input_x">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which rotation from the sensor to use as yaw. Change it if the sensor is mounted a different way round.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <item>
          <property name="text">
           <string>input yaw</string>
@@ -101,6 +113,9 @@
       </item>
       <item row="1" column="1" rowspan="2">
        <widget class="QComboBox" name="input_y">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which rotation from the sensor to use as pitch. Change it if the sensor is mounted a different way round.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <item>
          <property name="text">
           <string>input yaw</string>
@@ -125,6 +140,9 @@
       </item>
       <item row="2" column="0" rowspan="2">
        <widget class="QLabel" name="label_2">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which rotation from the sensor to use as pitch. Change it if the sensor is mounted a different way round.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>output pitch</string>
         </property>
@@ -132,6 +150,9 @@
       </item>
       <item row="3" column="1" rowspan="2">
        <widget class="QComboBox" name="input_z">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which rotation from the sensor to use as roll. Change it if the sensor is mounted a different way round.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <item>
          <property name="text">
           <string>input yaw</string>
@@ -156,6 +177,9 @@
       </item>
       <item row="4" column="0">
        <widget class="QLabel" name="label_3">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which rotation from the sensor to use as roll. Change it if the sensor is mounted a different way round.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>output roll</string>
         </property>
@@ -172,6 +196,9 @@
      <layout class="QGridLayout" name="gridLayout_2">
       <item row="0" column="0">
        <widget class="QLabel" name="label_4">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Degrees added to yaw. Use it when the sensor is mounted turned by 90° or 180°.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>yaw</string>
         </property>
@@ -179,6 +206,9 @@
       </item>
       <item row="0" column="1">
        <widget class="QComboBox" name="add_yaw">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Degrees added to yaw. Use it when the sensor is mounted turned by 90° or 180°.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <item>
          <property name="text">
           <string>0</string>
@@ -208,6 +238,9 @@
       </item>
       <item row="1" column="0">
        <widget class="QLabel" name="label_6">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Degrees added to pitch. Use it when the sensor is mounted turned by 90° or 180°.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>pitch</string>
         </property>
@@ -215,6 +248,9 @@
       </item>
       <item row="2" column="0">
        <widget class="QLabel" name="label_9">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Degrees added to roll. Use it when the sensor is mounted turned by 90° or 180°.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>roll</string>
         </property>
@@ -222,6 +258,9 @@
       </item>
       <item row="1" column="1">
        <widget class="QComboBox" name="add_pitch">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Degrees added to pitch. Use it when the sensor is mounted turned by 90° or 180°.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <item>
          <property name="text">
           <string>0</string>
@@ -251,6 +290,9 @@
       </item>
       <item row="2" column="1">
        <widget class="QComboBox" name="add_roll">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Degrees added to roll. Use it when the sensor is mounted turned by 90° or 180°.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <item>
          <property name="text">
           <string>0</string>

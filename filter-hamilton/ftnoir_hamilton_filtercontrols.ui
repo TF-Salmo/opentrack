@@ -74,6 +74,9 @@
      <layout class="QGridLayout" name="gridLayout">
       <item row="8" column="2">
        <widget class="QSlider" name="powRot">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How strongly small head turns are smoothed. Higher is steadier but slower.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
           <horstretch>0</horstretch>
@@ -114,14 +117,14 @@
       </item>
       <item row="8" column="3">
        <widget class="QLabel" name="lbPowRot">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How strongly small head turns are smoothed. Higher is steadier but slower.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="minimumSize">
          <size>
           <width>45</width>
           <height>0</height>
          </size>
-        </property>
-        <property name="toolTip">
-         <string notr="true"/>
         </property>
         <property name="text">
          <string>2,00</string>
@@ -133,6 +136,9 @@
       </item>
       <item row="6" column="2">
        <widget class="QSlider" name="dzRot">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore head rotation smaller than this. Raise it a little if the view shakes while you hold still.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
           <horstretch>0</horstretch>
@@ -170,6 +176,9 @@
       </item>
       <item row="8" column="0">
        <widget class="QLabel" name="lbRpow">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How strongly small head turns are smoothed. Higher is steadier but slower.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
           <horstretch>0</horstretch>
@@ -195,6 +204,9 @@
       </item>
       <item row="6" column="0">
        <widget class="QLabel" name="lbRdz">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore head rotation smaller than this. Raise it a little if the view shakes while you hold still.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
           <horstretch>0</horstretch>
@@ -220,14 +232,14 @@
       </item>
       <item row="6" column="3">
        <widget class="QLabel" name="lbDZRot">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore head rotation smaller than this. Raise it a little if the view shakes while you hold still.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="minimumSize">
          <size>
           <width>45</width>
           <height>0</height>
          </size>
-        </property>
-        <property name="toolTip">
-         <string notr="true"/>
         </property>
         <property name="text">
          <string>0,01</string>
@@ -239,6 +251,9 @@
       </item>
       <item row="7" column="0">
        <widget class="QLabel" name="lbRmax">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How far your head must turn away from the current view before smoothing drops to its lowest. Lower values make the view catch up sooner.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Max distance:</string>
         </property>
@@ -246,6 +261,9 @@
       </item>
       <item row="7" column="2">
        <widget class="QSlider" name="maxRot">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How far your head must turn away from the current view before smoothing drops to its lowest. Lower values make the view catch up sooner.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
           <horstretch>0</horstretch>
@@ -283,14 +301,14 @@
       </item>
       <item row="7" column="3">
        <widget class="QLabel" name="lbMaxRot">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How far your head must turn away from the current view before smoothing drops to its lowest. Lower values make the view catch up sooner.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="minimumSize">
          <size>
           <width>45</width>
           <height>0</height>
          </size>
-        </property>
-        <property name="toolTip">
-         <string notr="true"/>
         </property>
         <property name="text">
          <string>10,00</string>
@@ -364,6 +382,9 @@
      <layout class="QGridLayout" name="gridLayout_4">
       <item row="1" column="2">
        <widget class="QLabel" name="lbMaxDist">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How far your head must move away from the current view before smoothing drops to its lowest. Lower values make the view catch up sooner.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="minimumSize">
          <size>
           <width>45</width>
@@ -380,6 +401,9 @@
       </item>
       <item row="2" column="0">
        <widget class="QLabel" name="lbRpow_3">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How strongly small head movements are smoothed. Higher is steadier but slower.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
           <horstretch>0</horstretch>
@@ -405,6 +429,9 @@
       </item>
       <item row="1" column="0">
        <widget class="QLabel" name="lbDmax">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How far your head must move away from the current view before smoothing drops to its lowest. Lower values make the view catch up sooner.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
           <horstretch>0</horstretch>
@@ -430,6 +457,9 @@
       </item>
       <item row="1" column="1">
        <widget class="QSlider" name="maxDist">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How far your head must move away from the current view before smoothing drops to its lowest. Lower values make the view catch up sooner.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
           <horstretch>0</horstretch>
@@ -467,6 +497,9 @@
       </item>
       <item row="2" column="1">
        <widget class="QSlider" name="powDist">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How strongly small head movements are smoothed. Higher is steadier but slower.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
           <horstretch>0</horstretch>
@@ -507,6 +540,9 @@
       </item>
       <item row="2" column="2">
        <widget class="QLabel" name="lbPowDist">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How strongly small head movements are smoothed. Higher is steadier but slower.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="minimumSize">
          <size>
           <width>40</width>
@@ -523,6 +559,9 @@
       </item>
       <item row="0" column="0">
        <widget class="QLabel" name="lbRdz_3">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore head movement smaller than this. Raise it a little if the view shakes while you hold still.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
           <horstretch>0</horstretch>
@@ -548,6 +587,9 @@
       </item>
       <item row="0" column="1">
        <widget class="QSlider" name="dzDist">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore head movement smaller than this. Raise it a little if the view shakes while you hold still.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
           <horstretch>0</horstretch>
@@ -585,6 +627,9 @@
       </item>
       <item row="0" column="2">
        <widget class="QLabel" name="lbDZDist">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore head movement smaller than this. Raise it a little if the view shakes while you hold still.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="minimumSize">
          <size>
           <width>45</width>
@@ -622,6 +667,9 @@
      <layout class="QGridLayout" name="gridLayout_3">
       <item row="2" column="0">
        <widget class="QLabel" name="lbZpow">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Extra rotation smoothing added as you lean in. It keeps the view steady when zoomed. At 0 there is none.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
           <horstretch>0</horstretch>
@@ -647,6 +695,9 @@
       </item>
       <item row="2" column="2">
        <widget class="QLabel" name="lbPowZoom">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Extra rotation smoothing added as you lean in. It keeps the view steady when zoomed. At 0 there is none.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="minimumSize">
          <size>
           <width>45</width>
@@ -663,6 +714,9 @@
       </item>
       <item row="2" column="1">
        <widget class="QSlider" name="powZoom">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Extra rotation smoothing added as you lean in. It keeps the view steady when zoomed. At 0 there is none.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
           <horstretch>0</horstretch>
@@ -703,6 +757,9 @@
       </item>
       <item row="1" column="0">
        <widget class="QLabel" name="lbZpow_2">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How far you must lean in to get all of the extra smoothing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
           <horstretch>0</horstretch>
@@ -728,6 +785,9 @@
       </item>
       <item row="1" column="1">
        <widget class="QSlider" name="maxZ">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How far you must lean in to get all of the extra smoothing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
           <horstretch>0</horstretch>
@@ -768,6 +828,9 @@
       </item>
       <item row="1" column="2">
        <widget class="QLabel" name="lbMaxZ">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How far you must lean in to get all of the extra smoothing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="minimumSize">
          <size>
           <width>45</width>

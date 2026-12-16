@@ -68,6 +68,9 @@
       </property>
       <item row="0" column="0">
        <widget class="QLabel" name="label_5">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Network port to listen on. Use the same number in the program or phone app that sends the data.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Port</string>
         </property>
@@ -75,6 +78,9 @@
       </item>
       <item row="0" column="1">
        <widget class="QSpinBox" name="spinPortNumber">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Network port to listen on. Use the same number in the program or phone app that sends the data.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="minimum">
          <number>0</number>
         </property>
@@ -112,6 +118,9 @@
       </property>
       <item row="0" column="0">
        <widget class="QLabel" name="label_7">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Degrees added to yaw. Use it when the sensor is mounted turned by 90° or 180°.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>yaw</string>
         </property>
@@ -119,6 +128,9 @@
       </item>
       <item row="0" column="1">
        <widget class="QComboBox" name="add_yaw">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Degrees added to yaw. Use it when the sensor is mounted turned by 90° or 180°.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <item>
          <property name="text">
           <string>0</string>
@@ -148,6 +160,9 @@
       </item>
       <item row="1" column="0">
        <widget class="QLabel" name="label_8">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Degrees added to pitch. Use it when the sensor is mounted turned by 90° or 180°.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>pitch</string>
         </property>
@@ -155,6 +170,9 @@
       </item>
       <item row="2" column="0">
        <widget class="QLabel" name="label_10">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Degrees added to roll. Use it when the sensor is mounted turned by 90° or 180°.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>roll</string>
         </property>
@@ -162,6 +180,9 @@
       </item>
       <item row="1" column="1">
        <widget class="QComboBox" name="add_pitch">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Degrees added to pitch. Use it when the sensor is mounted turned by 90° or 180°.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <item>
          <property name="text">
           <string>0</string>
@@ -191,6 +212,9 @@
       </item>
       <item row="2" column="1">
        <widget class="QComboBox" name="add_roll">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Degrees added to roll. Use it when the sensor is mounted turned by 90° or 180°.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <item>
          <property name="text">
           <string>0</string>

@@ -61,6 +61,9 @@
          </property>
          <item row="2" column="0">
           <widget class="QLabel" name="label_66">
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Distance right from the middle of your face to the point your head turns around, in millimetres. Usually close to 0.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
            <property name="sizePolicy">
             <sizepolicy hsizetype="Maximum" vsizetype="Preferred">
              <horstretch>0</horstretch>
@@ -74,6 +77,9 @@
          </item>
          <item row="0" column="0">
           <widget class="QLabel" name="label_61">
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Distance forward from the middle of your face to the point your head turns around, in millimetres. Usually negative, because your neck is behind your face.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
            <property name="sizePolicy">
             <sizepolicy hsizetype="Maximum" vsizetype="Preferred">
              <horstretch>0</horstretch>
@@ -87,6 +93,9 @@
          </item>
          <item row="1" column="0">
           <widget class="QLabel" name="label_62">
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Distance up from the middle of your face to the point your head turns around, in millimetres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
            <property name="sizePolicy">
             <sizepolicy hsizetype="Maximum" vsizetype="Preferred">
              <horstretch>0</horstretch>
@@ -100,6 +109,9 @@
          </item>
          <item row="0" column="1">
           <widget class="QSpinBox" name="tx_spin">
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Distance forward from the middle of your face to the point your head turns around, in millimetres. Usually negative, because your neck is behind your face.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
            <property name="maximumSize">
             <size>
              <width>150</width>
@@ -119,6 +131,9 @@
          </item>
          <item row="1" column="1">
           <widget class="QSpinBox" name="ty_spin">
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Distance up from the middle of your face to the point your head turns around, in millimetres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
            <property name="maximumSize">
             <size>
              <width>150</width>
@@ -138,6 +153,9 @@
          </item>
          <item row="2" column="1">
           <widget class="QSpinBox" name="tz_spin">
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Distance right from the middle of your face to the point your head turns around, in millimetres. Usually close to 0.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
            <property name="maximumSize">
             <size>
              <width>150</width>
@@ -210,6 +228,9 @@ Don't roll or change position.</string>
          </item>
          <item>
           <widget class="QLabel" name="sample_count_display">
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Work out the three head center values for you. Start tracking, click this, then slowly turn your head left, right, up and down without moving your body. Click again to finish.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
            <property name="sizePolicy">
             <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
              <horstretch>0</horstretch>
@@ -232,6 +253,9 @@ Don't roll or change position.</string>
          </item>
          <item>
           <widget class="QPushButton" name="tcalib_button">
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Work out the three head center values for you. Start tracking, click this, then slowly turn your head left, right, up and down without moving your body. Click again to finish.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
            <property name="enabled">
             <bool>false</bool>
            </property>
@@ -290,6 +314,9 @@ Don't roll or change position.</string>
        <layout class="QHBoxLayout" name="horizontalLayout_3">
         <item>
          <widget class="QLabel" name="threadCountLabel">
+          <property name="toolTip">
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How many processor threads the tracker may use. More can speed up tracking, but leaves less for the game. 2 is the default. Stop and start tracking after changing this.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
           <property name="text">
            <string>Thread Count</string>
           </property>
@@ -298,7 +325,7 @@ Don't roll or change position.</string>
         <item>
          <widget class="QSpinBox" name="threadCount">
           <property name="toolTip">
-           <string>Number of threads. Can be used to balance the CPU load between the game and the tracker.</string>
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How many processor threads the tracker may use. More can speed up tracking, but leaves less for the game. 2 is the default. Stop and start tracking after changing this.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
           </property>
           <property name="minimum">
            <number>1</number>
@@ -317,6 +344,9 @@ Don't roll or change position.</string>
         </item>
         <item>
          <widget class="QCheckBox" name="internal_filter_enabled">
+          <property name="toolTip">
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Reduce shaking before the data reaches the main filter. On by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
           <property name="text">
            <string>Internal Noise Filter</string>
           </property>
@@ -361,14 +391,14 @@ Don't roll or change position.</string>
         </item>
         <item>
          <widget class="QCheckBox" name="showNetworkInput">
+          <property name="toolTip">
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show the piece of the picture the tracker uses to work out your head position. Useful for checking that your whole face is in it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
           <property name="sizePolicy">
            <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
             <horstretch>0</horstretch>
             <verstretch>0</verstretch>
            </sizepolicy>
-          </property>
-          <property name="toolTip">
-           <string>Show the image patch that the pose estimation model sees.</string>
           </property>
           <property name="text">
            <string>Show</string>
@@ -377,6 +407,9 @@ Don't roll or change position.</string>
         </item>
         <item>
          <widget class="QLabel" name="roiFilterAlphaLabel">
+          <property name="toolTip">
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How quickly the area around your face follows you. At 1 it follows at once, with no smoothing. Lower values are steadier but can lag behind fast movements.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
           <property name="sizePolicy">
            <sizepolicy hsizetype="Minimum" vsizetype="Minimum">
             <horstretch>0</horstretch>
@@ -393,6 +426,9 @@ Don't roll or change position.</string>
         </item>
         <item>
          <widget class="QDoubleSpinBox" name="roiFilterAlpha">
+          <property name="toolTip">
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How quickly the area around your face follows you. At 1 it follows at once, with no smoothing. Lower values are steadier but can lag behind fast movements.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
           <property name="sizePolicy">
            <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
             <horstretch>0</horstretch>
@@ -404,9 +440,6 @@ Don't roll or change position.</string>
             <width>150</width>
             <height>16777215</height>
            </size>
-          </property>
-          <property name="toolTip">
-           <string>Amount of smoothing of the face region coordinates. Can help stabilize the pose.</string>
           </property>
           <property name="wrapping">
            <bool>false</bool>
@@ -427,6 +460,9 @@ Don't roll or change position.</string>
         </item>
         <item>
          <widget class="QLabel" name="roiZoomLabel">
+          <property name="toolTip">
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Size of the area around your face. Values above 1 take in more of the picture. Best left near 1.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
           <property name="text">
            <string>Zoom</string>
           </property>
@@ -438,7 +474,7 @@ Don't roll or change position.</string>
         <item>
          <widget class="QDoubleSpinBox" name="roiZoom">
           <property name="toolTip">
-           <string>Zoom factor for the face region. Applied before the patch is fed into the pose estimation model. There is a sweet spot near 1.</string>
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Size of the area around your face. Values above 1 take in more of the picture. Best left near 1.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
           </property>
           <property name="minimum">
            <double>0.100000000000000</double>
@@ -500,7 +536,7 @@ Don't roll or change position.</string>
          <item>
           <widget class="QPushButton" name="posenetSelectButton">
            <property name="toolTip">
-            <string>Select the pose network. Changes take affect on the next tracker start</string>
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose a different head tracking model. Takes effect the next time tracking starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
            </property>
            <property name="text">
             <string>Select Pose Net ONNX</string>
@@ -509,6 +545,9 @@ Don't roll or change position.</string>
          </item>
          <item>
           <widget class="QLabel" name="posenetFileDisplay">
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose a different head tracking model. Takes effect the next time tracking starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
            <property name="sizePolicy">
             <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
              <horstretch>0</horstretch>
@@ -585,6 +624,9 @@ Don't roll or change position.</string>
         </property>
         <item row="0" column="1">
          <widget class="QComboBox" name="cameraName">
+          <property name="toolTip">
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the camera to track with. If tracking is running, stop and start it after changing this.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
           <property name="sizePolicy">
            <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
             <horstretch>0</horstretch>
@@ -595,6 +637,9 @@ Don't roll or change position.</string>
         </item>
         <item row="1" column="0">
          <widget class="QLabel" name="label_9">
+          <property name="toolTip">
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The camera's field of view, measured corner to corner. A wrong value makes distances wrong. Check the camera's specifications.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
           <property name="text">
            <string>Diagonal FOV</string>
           </property>
@@ -602,6 +647,9 @@ Don't roll or change position.</string>
         </item>
         <item row="0" column="0">
          <widget class="QLabel" name="label_10">
+          <property name="toolTip">
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the camera to track with. If tracking is running, stop and start it after changing this.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
           <property name="text">
            <string>Camera name</string>
           </property>
@@ -609,14 +657,14 @@ Don't roll or change position.</string>
         </item>
         <item row="1" column="1">
          <widget class="QSpinBox" name="cameraFOV">
+          <property name="toolTip">
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The camera's field of view, measured corner to corner. A wrong value makes distances wrong. Check the camera's specifications.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
           <property name="sizePolicy">
            <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
             <horstretch>0</horstretch>
             <verstretch>0</verstretch>
            </sizepolicy>
-          </property>
-          <property name="toolTip">
-           <string>Field of view. Needed to transform the pose to world coordinates.</string>
           </property>
           <property name="locale">
            <locale language="English" country="UnitedStates"/>
@@ -631,19 +679,22 @@ Don't roll or change position.</string>
         </item>
         <item row="2" column="1">
          <widget class="QComboBox" name="resolution">
+          <property name="toolTip">
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Picture size to ask the camera for. Some cameras only reach full speed at certain sizes. The picture may still be shrunk before tracking.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
           <property name="sizePolicy">
            <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
             <horstretch>0</horstretch>
             <verstretch>0</verstretch>
            </sizepolicy>
           </property>
-          <property name="toolTip">
-           <string>The requested resolution for cases where the camera delivers maximum frame rate only for a particular resolution. The image may still be downscaled to the internal resolution.</string>
-          </property>
          </widget>
         </item>
         <item row="2" column="0">
          <widget class="QLabel" name="resolution_label">
+          <property name="toolTip">
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Picture size to ask the camera for. Some cameras only reach full speed at certain sizes. The picture may still be shrunk before tracking.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
           <property name="text">
            <string>Resolution</string>
           </property>
@@ -673,19 +724,22 @@ Don't roll or change position.</string>
         </property>
         <item row="4" column="1">
          <widget class="QComboBox" name="cameraFPS">
+          <property name="toolTip">
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frame rate to ask the camera for. Higher means smoother, quicker tracking, but the camera may not support every rate.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
           <property name="sizePolicy">
            <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
             <horstretch>0</horstretch>
             <verstretch>0</verstretch>
            </sizepolicy>
           </property>
-          <property name="toolTip">
-           <string>Requested video frame rate. Actual setting may not be supported by the camera.</string>
-          </property>
          </widget>
         </item>
         <item row="4" column="0">
          <widget class="QLabel" name="label_12">
+          <property name="toolTip">
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frame rate to ask the camera for. Higher means smoother, quicker tracking, but the camera may not support every rate.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
           <property name="text">
            <string>Frames per second</string>
           </property>
@@ -693,6 +747,9 @@ Don't roll or change position.</string>
         </item>
         <item row="2" column="1">
          <widget class="QCheckBox" name="use_mjpeg">
+          <property name="toolTip">
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ask the camera for compressed (MJPEG) video. Many USB webcams need this to reach their full frame rate. Turn it off if the picture looks blocky or does not appear.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
           <property name="sizePolicy">
            <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
             <horstretch>0</horstretch>
@@ -712,6 +769,9 @@ Don't roll or change position.</string>
         </item>
         <item row="2" column="0">
          <widget class="QLabel" name="label_11">
+          <property name="toolTip">
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ask the camera for compressed (MJPEG) video. Many USB webcams need this to reach their full frame rate. Turn it off if the picture looks blocky or does not appear.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
           <property name="text">
            <string>MJPEG</string>
           </property>
@@ -719,6 +779,9 @@ Don't roll or change position.</string>
         </item>
         <item row="0" column="1">
          <widget class="QPushButton" name="camera_settings">
+          <property name="toolTip">
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Open the camera driver's own settings, such as exposure, gain and focus. Not every camera has them.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
           <property name="sizePolicy">
            <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
             <horstretch>0</horstretch>

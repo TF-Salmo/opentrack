@@ -16,6 +16,9 @@
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
     <widget class="QCheckBox" name="enabled">
+     <property name="toolTip">
+      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When a game in this list starts, opentrack loads its profile and starts tracking. Tracking stops when the game closes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+     </property>
      <property name="text">
       <string>Start profiles from game executable names in this list</string>
      </property>
@@ -24,7 +27,7 @@
    <item>
     <widget class="QPushButton" name="detect">
      <property name="toolTip">
-      <string>Look for installed games and running programs, then choose which ones to add</string>
+      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Look for installed games and running programs, then choose which ones to add.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
      </property>
      <property name="text">
       <string>Detect games...</string>
@@ -64,15 +67,24 @@
       <property name="text">
        <string>Game</string>
       </property>
+      <property name="toolTip">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Name shown for the game. Double-click a name to change it.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
      </column>
      <column>
       <property name="text">
        <string>Executable</string>
       </property>
+      <property name="toolTip">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The program opentrack watches for. Tracking starts when it runs.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
      </column>
      <column>
       <property name="text">
        <string>Profile</string>
+      </property>
+      <property name="toolTip">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The opentrack profile to load when this game starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
       </property>
      </column>
      <column>
@@ -105,6 +117,9 @@
       </property>
       <item>
        <widget class="QPushButton" name="add">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add an empty row to the list. Use the ... button in the row to find the game's program.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
           <horstretch>0</horstretch>
@@ -125,6 +140,9 @@
       </item>
       <item>
        <widget class="QPushButton" name="remove">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Remove the selected row from the list. The game itself is not touched.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
           <horstretch>0</horstretch>

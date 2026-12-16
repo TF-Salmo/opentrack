@@ -47,6 +47,9 @@
       </property>
       <item row="1" column="0">
        <widget class="QLabel" name="lblInvert1_7">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Smoothing used while you hold still. Raise it if the view shakes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
           <horstretch>0</horstretch>
@@ -63,6 +66,9 @@
       </item>
       <item row="1" column="1">
        <widget class="QSlider" name="maxSmooth">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Smoothing used while you hold still. Raise it if the view shakes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="MinimumExpanding" vsizetype="Preferred">
           <horstretch>0</horstretch>
@@ -94,6 +100,9 @@
       </item>
       <item row="0" column="0">
        <widget class="QLabel" name="lblInvert1_6">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Smoothing used while you move quickly. Lower it if the view lags behind your head.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
           <horstretch>0</horstretch>
@@ -116,6 +125,9 @@
       </item>
       <item row="0" column="1">
        <widget class="QSlider" name="minSmooth">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Smoothing used while you move quickly. Lower it if the view lags behind your head.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="MinimumExpanding" vsizetype="Preferred">
           <horstretch>0</horstretch>
@@ -147,6 +159,9 @@
       </item>
       <item row="3" column="0">
        <widget class="QLabel" name="lblInvert1_8">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How quickly smoothing drops as you start to move. Lower values respond to smaller movements. Higher values stay smooth for longer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
           <horstretch>0</horstretch>
@@ -163,6 +178,9 @@
       </item>
       <item row="3" column="1">
        <widget class="QSlider" name="powCurve">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How quickly smoothing drops as you start to move. Lower values respond to smaller movements. Higher values stay smooth for longer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="MinimumExpanding" vsizetype="Preferred">
           <horstretch>0</horstretch>
@@ -194,6 +212,9 @@
       </item>
       <item row="0" column="2">
        <widget class="QLabel" name="min_label">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Smoothing used while you move quickly. Lower it if the view lags behind your head.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="minimumSize">
          <size>
           <width>45</width>
@@ -210,6 +231,9 @@
       </item>
       <item row="1" column="2">
        <widget class="QLabel" name="max_label">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Smoothing used while you hold still. Raise it if the view shakes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="minimumSize">
          <size>
           <width>45</width>
@@ -226,6 +250,9 @@
       </item>
       <item row="3" column="2">
        <widget class="QLabel" name="curve_label">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How quickly smoothing drops as you start to move. Lower values respond to smaller movements. Higher values stay smooth for longer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="minimumSize">
          <size>
           <width>45</width>

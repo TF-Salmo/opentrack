@@ -90,6 +90,9 @@
           </property>
           <item row="11" column="1">
            <widget class="QCheckBox" name="chroma_key_overexposed">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Also count pixels that are too bright to show their color. Only used with a chroma key.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="text">
              <string/>
             </property>
@@ -97,6 +100,9 @@
           </item>
           <item row="5" column="0">
            <widget class="QLabel" name="label_4">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The camera's field of view, measured corner to corner. For the PS3 Eye use 56° or 76°, depending on the lens setting. A wrong value makes distances wrong.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -106,9 +112,6 @@
             <property name="cursor">
              <cursorShape>WhatsThisCursor</cursorShape>
             </property>
-            <property name="toolTip">
-             <string>This should be 56° or 76° for the PS3 Eye, dependent upon the physical lens setting. It's only neccessary to get position correspond to real-world values.</string>
-            </property>
             <property name="text">
              <string>Diagonal field of view</string>
             </property>
@@ -116,6 +119,9 @@
           </item>
           <item row="6" column="0">
            <widget class="QLabel" name="label_5">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Remember the last position when matching points, which lets you turn further. Use it only with a cap, never with a clip.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -129,6 +135,9 @@
           </item>
           <item row="9" column="0">
            <widget class="QLabel" name="label_12">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which color to look for.&lt;/p&gt;&lt;p&gt;For LEDs use a grayscale choice, or one color channel that matches your LEDs.&lt;/p&gt;&lt;p&gt;The chroma key choices find colored paper or tape.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -138,9 +147,6 @@
             <property name="cursor">
              <cursorShape>WhatsThisCursor</cursorShape>
             </property>
-            <property name="toolTip">
-             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;For LEDs, 'Natural' is the fastest grayscale mode thanks to optimized SIMD code. Color key allows to track regular pieces of colored paper.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-            </property>
             <property name="text">
              <string>Color channels used</string>
             </property>
@@ -148,6 +154,9 @@
           </item>
           <item row="8" column="1">
            <widget class="QPushButton" name="camera_settings">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Open the camera driver's own settings, such as exposure, gain and focus. Not every camera has them.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -161,6 +170,9 @@
           </item>
           <item row="4" column="1">
            <widget class="QCheckBox" name="use_mjpeg">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ask the camera for compressed (MJPEG) video. Many USB webcams need this to reach their full frame rate. Turn it off if the picture looks blocky or does not appear.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="text">
              <string/>
             </property>
@@ -168,6 +180,9 @@
           </item>
           <item row="4" column="0">
            <widget class="QLabel" name="label_13">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ask the camera for compressed (MJPEG) video. Many USB webcams need this to reach their full frame rate. Turn it off if the picture looks blocky or does not appear.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -177,9 +192,6 @@
             <property name="cursor">
              <cursorShape>WhatsThisCursor</cursorShape>
             </property>
-            <property name="toolTip">
-             <string>Enable MJPEG compression for high-speed cameras other than the PS3 Eye. Windows only.</string>
-            </property>
             <property name="text">
              <string>MJPEG compression</string>
             </property>
@@ -187,6 +199,9 @@
           </item>
           <item row="3" column="0">
            <widget class="QLabel" name="label_37">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frame rate to ask the camera for. Higher means smoother, quicker tracking, but the camera may not support every rate.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -203,6 +218,9 @@
           </item>
           <item row="1" column="0">
            <widget class="QLabel" name="label_36">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Picture width to ask the camera for.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -216,6 +234,9 @@
           </item>
           <item row="11" column="0">
            <widget class="QLabel" name="label_16">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Also count pixels that are too bright to show their color. Only used with a chroma key.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="text">
              <string>Chroma key includes overexposed pixels</string>
             </property>
@@ -223,6 +244,9 @@
           </item>
           <item row="8" column="0">
            <widget class="QLabel" name="label_9">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Open the camera driver's own settings, such as exposure, gain and focus. Not every camera has them.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -236,6 +260,9 @@
           </item>
           <item row="7" column="1">
            <widget class="QSpinBox" name="init_phase_timeout">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;With dynamic pose, how long tracking may be lost before it starts again from the beginning, in milliseconds.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -255,6 +282,9 @@
           </item>
           <item row="6" column="1">
            <widget class="QCheckBox" name="dynamic_pose">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Remember the last position when matching points, which lets you turn further. Use it only with a cap, never with a clip.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -268,14 +298,14 @@
           </item>
           <item row="1" column="1">
            <widget class="QSpinBox" name="res_x_spin">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Picture width to ask the camera for.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Desired capture width</string>
             </property>
             <property name="suffix">
              <string> px</string>
@@ -290,6 +320,9 @@
           </item>
           <item row="7" column="0">
            <widget class="QLabel" name="label_6">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;With dynamic pose, how long tracking may be lost before it starts again from the beginning, in milliseconds.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -303,6 +336,9 @@
           </item>
           <item row="0" column="1">
            <widget class="QComboBox" name="camdevice_combo">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the camera to track with. If tracking is running, stop and start it after changing this.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -316,6 +352,9 @@
           </item>
           <item row="0" column="0">
            <widget class="QLabel" name="label_2">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the camera to track with. If tracking is running, stop and start it after changing this.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -332,6 +371,9 @@
           </item>
           <item row="2" column="0">
            <widget class="QLabel" name="label_41">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Picture height to ask the camera for.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -345,14 +387,14 @@
           </item>
           <item row="3" column="1">
            <widget class="QSpinBox" name="fps_spin">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frame rate to ask the camera for. Higher means smoother, quicker tracking, but the camera may not support every rate.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Desired capture framerate</string>
             </property>
             <property name="suffix">
              <string> Hz</string>
@@ -364,6 +406,9 @@
           </item>
           <item row="9" column="1">
            <widget class="QComboBox" name="blob_color">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which color to look for.&lt;/p&gt;&lt;p&gt;For LEDs use a grayscale choice, or one color channel that matches your LEDs.&lt;/p&gt;&lt;p&gt;The chroma key choices find colored paper or tape.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -429,6 +474,9 @@
           </item>
           <item row="5" column="1">
            <widget class="QSpinBox" name="fov">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The camera's field of view, measured corner to corner. For the PS3 Eye use 56° or 76°, depending on the lens setting. A wrong value makes distances wrong.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -451,14 +499,14 @@
           </item>
           <item row="2" column="1">
            <widget class="QSpinBox" name="res_y_spin">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Picture height to ask the camera for.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Desired capture height</string>
             </property>
             <property name="suffix">
              <string> px</string>
@@ -473,6 +521,9 @@
           </item>
           <item row="10" column="0">
            <widget class="QLabel" name="label_17">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How pure the color must be. Higher values ignore more of the background. Only used with a chroma key.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="text">
              <string>Chroma key strength</string>
             </property>
@@ -482,6 +533,9 @@
            <layout class="QHBoxLayout" name="horizontalLayout">
             <item>
              <widget class="QSlider" name="chroma_key_strength_slider">
+              <property name="toolTip">
+               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How pure the color must be. Higher values ignore more of the background. Only used with a chroma key.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+              </property>
               <property name="minimum">
                <number>5</number>
               </property>
@@ -495,6 +549,9 @@
             </item>
             <item>
              <widget class="QDoubleSpinBox" name="chroma_key_strength_label">
+              <property name="toolTip">
+               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How pure the color must be. Higher values ignore more of the background. Only used with a chroma key.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+              </property>
               <property name="focusPolicy">
                <enum>Qt::FocusPolicy::NoFocus</enum>
               </property>
@@ -540,6 +597,9 @@
           </property>
           <item row="1" column="0">
            <widget class="QLabel" name="label">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How bright a spot must be to count as a point. Raise it until only your points are found. With automatic threshold on, this sets the expected point size instead.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -556,6 +616,9 @@
           </item>
           <item row="3" column="0">
            <widget class="QLabel" name="label_7">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore points smaller than this. Raise it if small stray lights are picked up.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -564,9 +627,6 @@
             </property>
             <property name="cursor">
              <cursorShape>WhatsThisCursor</cursorShape>
-            </property>
-            <property name="toolTip">
-             <string>Set minimum size to avoid small stray lights from being treated as points.</string>
             </property>
             <property name="text">
              <string>Min size</string>
@@ -578,6 +638,9 @@
           </item>
           <item row="4" column="0">
            <widget class="QLabel" name="label_8">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore points bigger than this. Lower it if lamps or windows are picked up.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -594,14 +657,14 @@
           </item>
           <item row="1" column="1" colspan="2">
            <widget class="QSlider" name="threshold_slider">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How bright a spot must be to count as a point. Raise it until only your points are found. With automatic threshold on, this sets the expected point size instead.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Intensity threshold for point extraction</string>
             </property>
             <property name="maximum">
              <number>255</number>
@@ -625,6 +688,9 @@
           </item>
           <item row="0" column="0">
            <widget class="QLabel" name="label_11">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Adjust to the light automatically, using the expected point size. This can make tracking steadier.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -634,9 +700,6 @@
             <property name="cursor">
              <cursorShape>WhatsThisCursor</cursorShape>
             </property>
-            <property name="toolTip">
-             <string>Track dependent on point size and not absolute brightness. This may allow more stable tracking.</string>
-            </property>
             <property name="text">
              <string>Automatic threshold</string>
             </property>
@@ -644,14 +707,14 @@
           </item>
           <item row="4" column="1">
            <widget class="QDoubleSpinBox" name="maxdiam_spin">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore points bigger than this. Lower it if lamps or windows are picked up.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Maximum point diameter</string>
             </property>
             <property name="suffix">
              <string> px</string>
@@ -666,6 +729,9 @@
           </item>
           <item row="2" column="1">
            <widget class="QLabel" name="threshold_value_display">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How bright a spot must be to count as a point. Raise it until only your points are found. With automatic threshold on, this sets the expected point size instead.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -686,14 +752,14 @@
           </item>
           <item row="3" column="1">
            <widget class="QDoubleSpinBox" name="mindiam_spin">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore points smaller than this. Raise it if small stray lights are picked up.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Minimum point diameter</string>
             </property>
             <property name="suffix">
              <string> px</string>
@@ -708,6 +774,9 @@
           </item>
           <item row="0" column="1">
            <widget class="QCheckBox" name="auto_threshold">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Adjust to the light automatically, using the expected point size. This can make tracking steadier.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -775,6 +844,9 @@
               <string>Model Dimensions</string>
              </property>
              <widget class="QSpinBox" name="clip_tlength_spin">
+              <property name="toolTip">
+               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Distance from the middle point back to the top point, in millimetres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+              </property>
               <property name="geometry">
                <rect>
                 <x>70</x>
@@ -794,6 +866,9 @@
               </property>
              </widget>
              <widget class="QSpinBox" name="clip_bheight_spin">
+              <property name="toolTip">
+               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Height from the middle point down to the bottom point, in millimetres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+              </property>
               <property name="geometry">
                <rect>
                 <x>150</x>
@@ -842,6 +917,9 @@
               </property>
              </widget>
              <widget class="QSpinBox" name="clip_blength_spin">
+              <property name="toolTip">
+               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Distance from the middle point back to the bottom point, in millimetres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+              </property>
               <property name="geometry">
                <rect>
                 <x>50</x>
@@ -861,6 +939,9 @@
               </property>
              </widget>
              <widget class="QSpinBox" name="clip_theight_spin">
+              <property name="toolTip">
+               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Height from the middle point up to the top point, in millimetres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+              </property>
               <property name="geometry">
                <rect>
                 <x>150</x>
@@ -958,6 +1039,9 @@
               </property>
              </widget>
              <widget class="QSpinBox" name="cap_length_spin">
+              <property name="toolTip">
+               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Distance from the front point back to the rear points, in millimetres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+              </property>
               <property name="geometry">
                <rect>
                 <x>90</x>
@@ -993,6 +1077,9 @@
               </property>
              </widget>
              <widget class="QSpinBox" name="cap_width_spin">
+              <property name="toolTip">
+               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Half the distance between the two rear points, in millimetres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+              </property>
               <property name="geometry">
                <rect>
                 <x>240</x>
@@ -1025,6 +1112,9 @@
               </property>
              </widget>
              <widget class="QSpinBox" name="cap_height_spin">
+              <property name="toolTip">
+               <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Height from the rear points up to the front point, in millimetres.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+              </property>
               <property name="geometry">
                <rect>
                 <x>20</x>
@@ -1073,6 +1163,9 @@
               </item>
               <item row="2" column="5">
                <widget class="QSpinBox" name="m2y_spin">
+                <property name="toolTip">
+                 <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Y position of point P3, in millimetres, measured from the reference point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                </property>
                 <property name="suffix">
                  <string> mm</string>
                 </property>
@@ -1099,6 +1192,9 @@
               </item>
               <item row="1" column="2">
                <widget class="QSpinBox" name="m1x_spin">
+                <property name="toolTip">
+                 <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;X position of point P2, in millimetres, measured from the reference point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                </property>
                 <property name="suffix">
                  <string> mm</string>
                 </property>
@@ -1112,6 +1208,9 @@
               </item>
               <item row="2" column="2">
                <widget class="QSpinBox" name="m1y_spin">
+                <property name="toolTip">
+                 <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Y position of point P2, in millimetres, measured from the reference point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                </property>
                 <property name="suffix">
                  <string> mm</string>
                 </property>
@@ -1125,6 +1224,9 @@
               </item>
               <item row="3" column="5">
                <widget class="QSpinBox" name="m2z_spin">
+                <property name="toolTip">
+                 <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Z position of point P3, in millimetres, measured from the reference point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                </property>
                 <property name="suffix">
                  <string> mm</string>
                 </property>
@@ -1138,6 +1240,9 @@
               </item>
               <item row="1" column="5">
                <widget class="QSpinBox" name="m2x_spin">
+                <property name="toolTip">
+                 <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;X position of point P3, in millimetres, measured from the reference point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                </property>
                 <property name="suffix">
                  <string> mm</string>
                 </property>
@@ -1164,6 +1269,9 @@
               </item>
               <item row="3" column="2">
                <widget class="QSpinBox" name="m1z_spin">
+                <property name="toolTip">
+                 <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Z position of point P2, in millimetres, measured from the reference point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                </property>
                 <property name="suffix">
                  <string> mm</string>
                 </property>
@@ -1283,6 +1391,9 @@
             <layout class="QGridLayout" name="gridLayout_11">
              <item row="1" column="1">
               <widget class="QSpinBox" name="ty_spin">
+               <property name="toolTip">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Up and down distance from the points to the center of your head, in millimetres. Calibration sets this for you.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
                <property name="suffix">
                 <string> mm</string>
                </property>
@@ -1296,6 +1407,9 @@
              </item>
              <item row="2" column="0">
               <widget class="QLabel" name="label_66">
+               <property name="toolTip">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Forward and back distance from the points to the center of your head, in millimetres. Calibration sets this for you.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Maximum" vsizetype="Preferred">
                  <horstretch>0</horstretch>
@@ -1309,6 +1423,9 @@
              </item>
              <item row="2" column="1">
               <widget class="QSpinBox" name="tz_spin">
+               <property name="toolTip">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Forward and back distance from the points to the center of your head, in millimetres. Calibration sets this for you.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
                <property name="suffix">
                 <string> mm</string>
                </property>
@@ -1322,6 +1439,9 @@
              </item>
              <item row="0" column="0">
               <widget class="QLabel" name="label_61">
+               <property name="toolTip">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sideways distance from the points to the center of your head, in millimetres. Calibration sets this for you.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Maximum" vsizetype="Preferred">
                  <horstretch>0</horstretch>
@@ -1335,6 +1455,9 @@
              </item>
              <item row="0" column="1">
               <widget class="QSpinBox" name="tx_spin">
+               <property name="toolTip">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sideways distance from the points to the center of your head, in millimetres. Calibration sets this for you.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
                <property name="suffix">
                 <string> mm</string>
                </property>
@@ -1348,6 +1471,9 @@
              </item>
              <item row="1" column="0">
               <widget class="QLabel" name="label_62">
+               <property name="toolTip">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Up and down distance from the points to the center of your head, in millimetres. Calibration sets this for you.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Maximum" vsizetype="Preferred">
                  <horstretch>0</horstretch>
@@ -1390,6 +1516,9 @@ Don't roll or change position.</string>
              </item>
              <item>
               <widget class="QLabel" name="sample_count_display">
+               <property name="toolTip">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Work out the model position for you. Start tracking, click this, slowly turn your head left, right, up and down without moving your body, then click again to finish.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
                  <horstretch>0</horstretch>
@@ -1406,6 +1535,9 @@ Don't roll or change position.</string>
              </item>
              <item>
               <widget class="QPushButton" name="tcalib_button">
+               <property name="toolTip">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Work out the model position for you. Start tracking, click this, slowly turn your head left, right, up and down without moving your body, then click again to finish.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
                <property name="enabled">
                 <bool>false</bool>
                </property>
@@ -1451,6 +1583,9 @@ Don't roll or change position.</string>
          <layout class="QGridLayout" name="gridLayout_12">
           <item row="1" column="1">
            <widget class="QSlider" name="point_filter_limit_slider">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The most the points may move towards their new place in each frame. 1 means all the way. Lower values smooth fast movements too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -1476,6 +1611,9 @@ Don't roll or change position.</string>
           </item>
           <item row="0" column="2">
            <widget class="QDoubleSpinBox" name="point_filter_label">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How strongly small point movements are smoothed. Higher is steadier but slower.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>2</horstretch>
@@ -1501,6 +1639,9 @@ Don't roll or change position.</string>
           </item>
           <item row="1" column="0">
            <widget class="QLabel" name="label_15">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The most the points may move towards their new place in each frame. 1 means all the way. Lower values smooth fast movements too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="text">
              <string>Limit</string>
             </property>
@@ -1508,6 +1649,9 @@ Don't roll or change position.</string>
           </item>
           <item row="2" column="2">
            <widget class="QDoubleSpinBox" name="point_filter_deadzone_label">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore point movements smaller than this. Raise it a little if the view shakes while you hold still.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -1536,6 +1680,9 @@ Don't roll or change position.</string>
           </item>
           <item row="0" column="1">
            <widget class="QSlider" name="point_filter_slider">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How strongly small point movements are smoothed. Higher is steadier but slower.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>10</horstretch>
@@ -1561,6 +1708,9 @@ Don't roll or change position.</string>
           </item>
           <item row="2" column="1">
            <widget class="QSlider" name="point_filter_deadzone_slider">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore point movements smaller than this. Raise it a little if the view shakes while you hold still.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -1586,6 +1736,9 @@ Don't roll or change position.</string>
           </item>
           <item row="2" column="0">
            <widget class="QLabel" name="label_30">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore point movements smaller than this. Raise it a little if the view shakes while you hold still.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="text">
              <string>Deadzone</string>
             </property>
@@ -1593,6 +1746,9 @@ Don't roll or change position.</string>
           </item>
           <item row="1" column="2">
            <widget class="QDoubleSpinBox" name="point_filter_limit_label">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The most the points may move towards their new place in each frame. 1 means all the way. Lower values smooth fast movements too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -1618,14 +1774,14 @@ Don't roll or change position.</string>
           </item>
           <item row="0" column="0">
            <widget class="QCheckBox" name="enable_point_filter">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Smooth the points before your head position is worked out from them.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Filter point centers prior to pose estimation.</string>
             </property>
             <property name="text">
              <string>Enable</string>

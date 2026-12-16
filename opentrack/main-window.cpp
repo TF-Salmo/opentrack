@@ -191,9 +191,13 @@ void main_window::init_profiles()
     set_profile(ini_filename());
 
     // profile menu
-    profile_menu.addAction(tr("Create new empty config"), this, &main_window::create_empty_profile);
-    profile_menu.addAction(tr("Create new copied config"), this, &main_window::create_copied_profile);
-    profile_menu.addAction(tr("Open configuration directory"), this, &main_window::open_profile_directory);
+    profile_menu.addAction(tr("Create new empty config"), this, &main_window::create_empty_profile)
+        ->setToolTip(tr("Make a new profile with default settings."));
+    profile_menu.addAction(tr("Create new copied config"), this, &main_window::create_copied_profile)
+        ->setToolTip(tr("Make a new profile that starts with the current settings."));
+    profile_menu.addAction(tr("Open configuration directory"), this, &main_window::open_profile_directory)
+        ->setToolTip(tr("Open the folder where profiles are kept."));
+    profile_menu.setToolTipsVisible(true);
     ui.profile_button->setMenu(&profile_menu);
 
     connect(&profile_list_timer, &QTimer::timeout, this, &main_window::refresh_profile_list);

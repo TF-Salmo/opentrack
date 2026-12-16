@@ -66,14 +66,14 @@
          <layout class="QGridLayout" name="gridLayout_2">
           <item row="3" column="1">
            <widget class="QSpinBox" name="fps_spin">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frame rate to ask the camera for. Higher means smoother, quicker tracking, but the camera may not support every rate.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Desired capture framerate</string>
             </property>
             <property name="suffix">
              <string> Hz</string>
@@ -85,6 +85,9 @@
           </item>
           <item row="0" column="1">
            <widget class="QComboBox" name="camdevice_combo">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the camera to track with. If tracking is running, stop and start it after changing this.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -98,6 +101,9 @@
           </item>
           <item row="5" column="0">
            <widget class="QLabel" name="label_9">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Open the camera driver's own settings, such as exposure, gain and focus. Not every camera has them.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -111,6 +117,9 @@
           </item>
           <item row="1" column="0">
            <widget class="QLabel" name="label_36">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Picture width to ask the camera for.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -124,6 +133,9 @@
           </item>
           <item row="2" column="0">
            <widget class="QLabel" name="label_41">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Picture height to ask the camera for.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -137,6 +149,9 @@
           </item>
           <item row="3" column="0">
            <widget class="QLabel" name="label_37">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Frame rate to ask the camera for. Higher means smoother, quicker tracking, but the camera may not support every rate.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -153,6 +168,9 @@
           </item>
           <item row="5" column="1">
            <widget class="QPushButton" name="camera_settings">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Open the camera driver's own settings, such as exposure, gain and focus. Not every camera has them.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -166,6 +184,9 @@
           </item>
           <item row="4" column="1">
            <widget class="QSpinBox" name="fov">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The camera's field of view, measured corner to corner. A wrong value makes distances wrong. Check the camera's specifications.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -188,6 +209,9 @@
           </item>
           <item row="0" column="0">
            <widget class="QLabel" name="label_2">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Choose the camera to track with. If tracking is running, stop and start it after changing this.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -204,14 +228,14 @@
           </item>
           <item row="2" column="1">
            <widget class="QSpinBox" name="res_y_spin">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Picture height to ask the camera for.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Desired capture height</string>
             </property>
             <property name="suffix">
              <string> px</string>
@@ -226,14 +250,14 @@
           </item>
           <item row="1" column="1">
            <widget class="QSpinBox" name="res_x_spin">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Picture width to ask the camera for.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Desired capture width</string>
             </property>
             <property name="suffix">
              <string> px</string>
@@ -248,6 +272,9 @@
           </item>
           <item row="4" column="0">
            <widget class="QLabel" name="label_4">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The camera's field of view, measured corner to corner. A wrong value makes distances wrong. Check the camera's specifications.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -276,6 +303,9 @@
          <layout class="QGridLayout" name="gridLayout">
           <item row="1" column="0">
            <widget class="QLabel" name="label_5">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show the full-size camera picture with the points the tracker found. Turn it off while playing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -289,6 +319,9 @@
           </item>
           <item row="5" column="0">
            <widget class="QLabel" name="label_7">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore points smaller than this. Raise it if small stray lights are picked up.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -305,14 +338,14 @@
           </item>
           <item row="5" column="2">
            <widget class="QSpinBox" name="mindiam_spin">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore points smaller than this. Raise it if small stray lights are picked up.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Minimum point diameter</string>
             </property>
             <property name="suffix">
              <string> px</string>
@@ -321,6 +354,9 @@
           </item>
           <item row="2" column="2">
            <widget class="QCheckBox" name="iCheckBoxAutoCenter">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Return the view to the center if the points are lost for a while, such as when you take the hat off.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -334,6 +370,9 @@
           </item>
           <item row="1" column="2">
            <widget class="QCheckBox" name="debug">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show the full-size camera picture with the points the tracker found. Turn it off while playing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -347,6 +386,9 @@
           </item>
           <item row="2" column="0">
            <widget class="QLabel" name="label_13">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Return the view to the center if the points are lost for a while, such as when you take the hat off.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -360,6 +402,9 @@
           </item>
           <item row="6" column="0">
            <widget class="QLabel" name="label_8">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore points bigger than this. Lower it if lamps or windows are picked up.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -373,14 +418,14 @@
           </item>
           <item row="7" column="2">
            <widget class="QSpinBox" name="spinDeadzone">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore point movements smaller than this many pixels. Raise it if the view shakes while you hold still.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Size in pixels of half the edge defining deadzone squares around tracked points</string>
             </property>
             <property name="suffix">
              <string> px</string>
@@ -389,14 +434,14 @@
           </item>
           <item row="4" column="0">
            <widget class="QLabel" name="label_12">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The method used to work out your head position. It must suit the number of points you use.&lt;/p&gt;&lt;p&gt;For three or four points use P3P or AP3P.&lt;/p&gt;&lt;p&gt;For five points use EPNP or ITERATIVE.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Use P3P or AP3P for three and four points setup. Use EPNP or ITERATIVE for five points setup. Inconsistent configuration will result in undefined behavior.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
             </property>
             <property name="text">
              <string>Perspective-N-Point solver</string>
@@ -405,14 +450,14 @@
           </item>
           <item row="4" column="2">
            <widget class="QComboBox" name="comboBoxSolvers">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The method used to work out your head position. It must suit the number of points you use.&lt;/p&gt;&lt;p&gt;For three or four points use P3P or AP3P.&lt;/p&gt;&lt;p&gt;For five points use EPNP or ITERATIVE.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Make sure you pick a solver supporting the number of marker you are using. For three points detection use either P3P or AP3P.</string>
             </property>
             <property name="currentText">
              <string>ITERATIVE</string>
@@ -451,6 +496,9 @@
           </item>
           <item row="7" column="0">
            <widget class="QLabel" name="labelDeadzone">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore point movements smaller than this many pixels. Raise it if the view shakes while you hold still.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -467,14 +515,14 @@
           </item>
           <item row="6" column="2">
            <widget class="QSpinBox" name="maxdiam_spin">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore points bigger than this. Lower it if lamps or windows are picked up.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>Maximum point diameter</string>
             </property>
             <property name="suffix">
              <string> px</string>
@@ -483,6 +531,9 @@
           </item>
           <item row="3" column="0">
            <widget class="QLabel" name="label_14">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How long the points must be lost before the view returns to the center, in milliseconds.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -499,14 +550,14 @@
           </item>
           <item row="3" column="2">
            <widget class="QSpinBox" name="iSpinBoxAutoCenterTimeout">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How long the points must be lost before the view returns to the center, in milliseconds.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
-            </property>
-            <property name="toolTip">
-             <string>If no valid pose can be determined after that much time the center pose will be used.</string>
             </property>
             <property name="suffix">
              <string> ms</string>
@@ -537,6 +588,9 @@
          <layout class="QVBoxLayout" name="verticalLayout_4">
           <item>
            <widget class="QRadioButton" name="iRadioButtonCustomModelThree">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;You wear three points on a hat.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="text">
              <string>Hat three vertices</string>
             </property>
@@ -547,6 +601,9 @@
           </item>
           <item>
            <widget class="QRadioButton" name="iRadioButtonCustomModelFour">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;You wear four points on a hat.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="text">
              <string>Hat four vertices</string>
             </property>
@@ -554,6 +611,9 @@
           </item>
           <item>
            <widget class="QRadioButton" name="iRadioButtonCustomModelFive">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;You wear five points on a hat.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="text">
              <string>Hat five vertices</string>
             </property>
@@ -561,6 +621,9 @@
           </item>
           <item>
            <widget class="QRadioButton" name="iRadioButtonClipModelThree">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;You use a clip with three points, such as one fixed to a headset.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="text">
              <string>Clip three vertices</string>
             </property>
@@ -613,6 +676,9 @@
           </property>
           <item>
            <widget class="QSpinBox" name="iSpinVertexTopX">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;X position (left and right) of the top point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -626,6 +692,9 @@
           </item>
           <item>
            <widget class="QSpinBox" name="iSpinVertexTopY">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Y position (up and down) of the top point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -639,6 +708,9 @@
           </item>
           <item>
            <widget class="QSpinBox" name="iSpinVertexTopZ">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Z position (forward and back) of the top point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -661,6 +733,9 @@
          <layout class="QHBoxLayout" name="horizontalLayout_3">
           <item>
            <widget class="QSpinBox" name="iSpinVertexRightX">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;X position (left and right) of the right point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -674,6 +749,9 @@
           </item>
           <item>
            <widget class="QSpinBox" name="iSpinVertexRightY">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Y position (up and down) of the right point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -687,6 +765,9 @@
           </item>
           <item>
            <widget class="QSpinBox" name="iSpinVertexRightZ">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Z position (forward and back) of the right point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -709,6 +790,9 @@
          <layout class="QHBoxLayout" name="horizontalLayout_4">
           <item>
            <widget class="QSpinBox" name="iSpinVertexLeftX">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;X position (left and right) of the left point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -722,6 +806,9 @@
           </item>
           <item>
            <widget class="QSpinBox" name="iSpinVertexLeftY">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Y position (up and down) of the left point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -735,6 +822,9 @@
           </item>
           <item>
            <widget class="QSpinBox" name="iSpinVertexLeftZ">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Z position (forward and back) of the left point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -757,6 +847,9 @@
          <layout class="QHBoxLayout" name="horizontalLayout_5">
           <item>
            <widget class="QSpinBox" name="iSpinVertexCenterX">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;X position (left and right) of the center point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -770,6 +863,9 @@
           </item>
           <item>
            <widget class="QSpinBox" name="iSpinVertexCenterY">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Y position (up and down) of the center point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -783,6 +879,9 @@
           </item>
           <item>
            <widget class="QSpinBox" name="iSpinVertexCenterZ">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Z position (forward and back) of the center point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -805,6 +904,9 @@
          <layout class="QHBoxLayout" name="horizontalLayout_6">
           <item>
            <widget class="QSpinBox" name="iSpinVertexTopRightX">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;X position (left and right) of the top right point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -818,6 +920,9 @@
           </item>
           <item>
            <widget class="QSpinBox" name="iSpinVertexTopRightY">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Y position (up and down) of the top right point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -831,6 +936,9 @@
           </item>
           <item>
            <widget class="QSpinBox" name="iSpinVertexTopRightZ">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Z position (forward and back) of the top right point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -853,6 +961,9 @@
          <layout class="QHBoxLayout" name="horizontalLayout_7">
           <item>
            <widget class="QSpinBox" name="iSpinVertexTopLeftX">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;X position (left and right) of the top left point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -866,6 +977,9 @@
           </item>
           <item>
            <widget class="QSpinBox" name="iSpinVertexTopLeftY">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Y position (up and down) of the top left point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -879,6 +993,9 @@
           </item>
           <item>
            <widget class="QSpinBox" name="iSpinVertexTopLeftZ">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Z position (forward and back) of the top left point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -904,6 +1021,9 @@
           </property>
           <item>
            <widget class="QSpinBox" name="iSpinVertexClipTopX">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;X position (left and right) of the clip top point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -917,6 +1037,9 @@
           </item>
           <item>
            <widget class="QSpinBox" name="iSpinVertexClipTopY">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Y position (up and down) of the clip top point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -930,6 +1053,9 @@
           </item>
           <item>
            <widget class="QSpinBox" name="iSpinVertexClipTopZ">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Z position (forward and back) of the clip top point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -955,6 +1081,9 @@
           </property>
           <item>
            <widget class="QSpinBox" name="iSpinVertexClipMiddleX">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;X position (left and right) of the clip middle point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -968,6 +1097,9 @@
           </item>
           <item>
            <widget class="QSpinBox" name="iSpinVertexClipMiddleY">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Y position (up and down) of the clip middle point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -981,6 +1113,9 @@
           </item>
           <item>
            <widget class="QSpinBox" name="iSpinVertexClipMiddleZ">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Z position (forward and back) of the clip middle point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -1006,6 +1141,9 @@
           </property>
           <item>
            <widget class="QSpinBox" name="iSpinVertexClipBottomX">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;X position (left and right) of the clip bottom point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -1019,6 +1157,9 @@
           </item>
           <item>
            <widget class="QSpinBox" name="iSpinVertexClipBottomY">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Y position (up and down) of the clip bottom point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>
@@ -1032,6 +1173,9 @@
           </item>
           <item>
            <widget class="QSpinBox" name="iSpinVertexClipBottomZ">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Z position (forward and back) of the clip bottom point, in millimetres. Measure all points from the same spot.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
             <property name="suffix">
              <string> mm</string>
             </property>

@@ -210,6 +210,9 @@ Keep your head in the same spot - only rotate, don't lean!</string>
      </item>
      <item>
       <widget class="QPushButton" name="startButton">
+       <property name="toolTip">
+        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Start recording your head movements.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+       </property>
        <property name="text">
         <string>Start</string>
        </property>
@@ -220,6 +223,9 @@ Keep your head in the same spot - only rotate, don't lean!</string>
      </item>
      <item>
       <widget class="QPushButton" name="finishButton">
+       <property name="toolTip">
+        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Finish recording and work out the calibration.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+       </property>
        <property name="enabled">
         <bool>false</bool>
        </property>
@@ -230,6 +236,9 @@ Keep your head in the same spot - only rotate, don't lean!</string>
      </item>
      <item>
       <widget class="QPushButton" name="cancelButton">
+       <property name="toolTip">
+        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Close without saving a calibration.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+       </property>
        <property name="text">
         <string>Cancel</string>
        </property>

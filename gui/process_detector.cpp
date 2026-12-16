@@ -141,6 +141,7 @@ int process_detector::add_row(QString const& exe_name, QString const& profile, Q
     cb->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Maximum);
     cb->addItems(ini_list());
     cb->setCurrentText(ini_filename());
+    cb->setToolTip(tr("The opentrack profile to load when this game starts."));
     ui.tableWidget->setCellWidget(i, col_profile, cb);
 
     QTableWidgetItem* twi = new QTableWidgetItem(exe_name);
@@ -150,6 +151,7 @@ int process_detector::add_row(QString const& exe_name, QString const& profile, Q
     {
         BrowseButton* b = new BrowseButton(twi);
         b->setText("...");
+        b->setToolTip(tr("Find the game's program on this PC."));
         QObject::connect(b, &BrowseButton::clicked, b, &BrowseButton::browse);
         ui.tableWidget->setCellWidget(i, col_browse, b);
     }
@@ -257,6 +259,7 @@ void process_detector::detect()
     auto* label = new QLabel(tr("Tick the games to add. They will use the current profile, %1.").arg(ini_filename()));
     label->setWordWrap(true);
     auto* list = new QListWidget;
+    list->setToolTip(tr("Tick a game to start tracking automatically when it runs."));
     auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
     connect(buttons, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
     connect(buttons, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);

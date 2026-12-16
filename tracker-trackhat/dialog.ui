@@ -32,6 +32,9 @@
      <layout class="QGridLayout" name="gridLayout">
       <item row="1" column="2">
        <widget class="QSpinBox" name="gain_label">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How much the camera brightens the picture. Raise it if the points are too dim, but high values add noise.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="focusPolicy">
          <enum>Qt::NoFocus</enum>
         </property>
@@ -51,6 +54,9 @@
       </item>
       <item row="0" column="0">
        <widget class="QLabel" name="label">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How long the camera collects light for each frame. Lower it if the points blur together or the background shows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Exposure</string>
         </property>
@@ -58,6 +64,9 @@
       </item>
       <item row="1" column="1">
        <widget class="QSlider" name="gain_slider">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How much the camera brightens the picture. Raise it if the points are too dim, but high values add noise.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Expanding" vsizetype="Maximum">
           <horstretch>0</horstretch>
@@ -77,6 +86,9 @@
       </item>
       <item row="0" column="1">
        <widget class="QSlider" name="exposure_slider">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How long the camera collects light for each frame. Lower it if the points blur together or the background shows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Expanding" vsizetype="Maximum">
           <horstretch>0</horstretch>
@@ -96,6 +108,9 @@
       </item>
       <item row="0" column="2">
        <widget class="QSpinBox" name="exposure_label">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How long the camera collects light for each frame. Lower it if the points blur together or the background shows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="focusPolicy">
          <enum>Qt::NoFocus</enum>
         </property>
@@ -115,6 +130,9 @@
       </item>
       <item row="1" column="0">
        <widget class="QLabel" name="label_2">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How much the camera brightens the picture. Raise it if the points are too dim, but high values add noise.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Gain</string>
         </property>
@@ -122,6 +140,9 @@
       </item>
       <item row="2" column="0">
        <widget class="QLabel" name="label_3">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How the camera's own light behaves.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>LED</string>
         </property>
@@ -129,6 +150,9 @@
       </item>
       <item row="2" column="1">
        <widget class="QComboBox" name="led_mode">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How the camera's own light behaves.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
           <horstretch>0</horstretch>
@@ -163,6 +187,9 @@
      <layout class="QGridLayout" name="gridLayout_2">
       <item row="0" column="0">
        <widget class="QLabel" name="label_6">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The TrackHat clip or cap you wear, and which side it is on.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
           <horstretch>10</horstretch>
@@ -176,6 +203,9 @@
       </item>
       <item row="0" column="1">
        <widget class="QComboBox" name="model_type">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The TrackHat clip or cap you wear, and which side it is on.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Expanding" vsizetype="Maximum">
           <horstretch>9</horstretch>
@@ -186,6 +216,9 @@
       </item>
       <item row="1" column="0">
        <widget class="QLabel" name="label_4">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore points smaller than this. Raise it if small stray lights are picked up.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Min point size</string>
         </property>
@@ -193,6 +226,9 @@
       </item>
       <item row="2" column="0">
        <widget class="QLabel" name="label_5">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore points bigger than this. Lower it if other lights are picked up.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Max point size</string>
         </property>
@@ -200,6 +236,9 @@
       </item>
       <item row="2" column="1" alignment="Qt::AlignRight">
        <widget class="QDoubleSpinBox" name="max_point_size">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore points bigger than this. Lower it if other lights are picked up.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
           <horstretch>0</horstretch>
@@ -225,6 +264,9 @@
       </item>
       <item row="1" column="1" alignment="Qt::AlignRight">
        <widget class="QDoubleSpinBox" name="min_point_size">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore points smaller than this. Raise it if small stray lights are picked up.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
           <horstretch>0</horstretch>
@@ -283,6 +325,9 @@
          </property>
          <item row="0" column="2">
           <widget class="QDoubleSpinBox" name="point_filter_label">
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How strongly small point movements are smoothed. Higher is steadier but slower.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
            <property name="sizePolicy">
             <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
              <horstretch>0</horstretch>
@@ -314,6 +359,9 @@
          </item>
          <item row="1" column="1">
           <widget class="QSlider" name="point_filter_limit">
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The most the points may move towards their new place in each frame. 1 means all the way. Lower values smooth fast movements too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
            <property name="sizePolicy">
             <sizepolicy hsizetype="Expanding" vsizetype="Maximum">
              <horstretch>0</horstretch>
@@ -330,6 +378,9 @@
          </item>
          <item row="1" column="0">
           <widget class="QLabel" name="label_8">
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The most the points may move towards their new place in each frame. 1 means all the way. Lower values smooth fast movements too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
            <property name="text">
             <string>Limit</string>
            </property>
@@ -337,6 +388,9 @@
          </item>
          <item row="2" column="0">
           <widget class="QLabel" name="label_10">
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore point movements smaller than this. Raise it a little if the view shakes while you hold still.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
            <property name="text">
             <string>Deadzone</string>
            </property>
@@ -344,6 +398,9 @@
          </item>
          <item row="0" column="0">
           <widget class="QCheckBox" name="enable_point_filter">
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Smooth the points before your head position is worked out from them.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
            <property name="text">
             <string>Point filter</string>
            </property>
@@ -351,6 +408,9 @@
          </item>
          <item row="1" column="2">
           <widget class="QDoubleSpinBox" name="point_filter_limit_label">
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The most the points may move towards their new place in each frame. 1 means all the way. Lower values smooth fast movements too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
            <property name="sizePolicy">
             <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
              <horstretch>0</horstretch>
@@ -385,6 +445,9 @@
          </item>
          <item row="0" column="1">
           <widget class="QSlider" name="point_filter_slider">
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How strongly small point movements are smoothed. Higher is steadier but slower.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
            <property name="sizePolicy">
             <sizepolicy hsizetype="Expanding" vsizetype="Maximum">
              <horstretch>0</horstretch>
@@ -401,6 +464,9 @@
          </item>
          <item row="2" column="1">
           <widget class="QSlider" name="point_filter_deadzone">
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore point movements smaller than this. Raise it a little if the view shakes while you hold still.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
            <property name="sizePolicy">
             <sizepolicy hsizetype="Expanding" vsizetype="Maximum">
              <horstretch>0</horstretch>
@@ -417,6 +483,9 @@
          </item>
          <item row="2" column="2">
           <widget class="QDoubleSpinBox" name="point_filter_deadzone_label">
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ignore point movements smaller than this. Raise it a little if the view shakes while you hold still.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
            <property name="sizePolicy">
             <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
              <horstretch>0</horstretch>
@@ -467,6 +536,9 @@
    </item>
    <item>
     <widget class="QGroupBox" name="groupBox_4">
+     <property name="toolTip">
+      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Your head position as the tracker sees it now.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+     </property>
      <property name="title">
       <string>Raw data</string>
      </property>

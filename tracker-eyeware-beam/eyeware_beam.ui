@@ -71,16 +71,22 @@ p, li { white-space: pre-wrap; }
      <layout class="QFormLayout" name="formLayout">
       <item row="0" column="0">
        <widget class="QLabel" name="source_label">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which data to take from the Beam app. The recommended choice is already smoothed by Beam.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Source</string>
         </property>
        </widget>
       </item>
       <item row="0" column="1">
-       <widget class="QComboBox" name="source"/>
+       <widget class="QComboBox" name="source"><property name="toolTip"><string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Which data to take from the Beam app. The recommended choice is already smoothed by Beam.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string></property></widget>
       </item>
       <item row="1" column="0">
        <widget class="QLabel" name="head_weight_label">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How much your head movement counts. 1.0 uses the Beam app's own setting. Higher values move the view more, lower values less.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Head tracking weight</string>
         </property>
@@ -89,7 +95,7 @@ p, li { white-space: pre-wrap; }
       <item row="1" column="1">
         <widget class="QDoubleSpinBox" name="head_weight">
          <property name="toolTip">
-          <string>1.0 uses the Beam app's own setting. Higher values amplify, lower values reduce.</string>
+          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How much your head movement counts. 1.0 uses the Beam app's own setting. Higher values move the view more, lower values less.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
          </property>
          <property name="decimals">
           <number>2</number>
@@ -107,6 +113,9 @@ p, li { white-space: pre-wrap; }
       </item>
       <item row="2" column="0">
        <widget class="QLabel" name="eye_weight_label">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How much your eye movement counts. 1.0 uses the Beam app's own setting. Higher values move the view more, lower values less.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>Eye tracking weight</string>
         </property>
@@ -115,7 +124,7 @@ p, li { white-space: pre-wrap; }
       <item row="2" column="1">
         <widget class="QDoubleSpinBox" name="eye_weight">
          <property name="toolTip">
-          <string>1.0 uses the Beam app's own setting. Higher values amplify, lower values reduce.</string>
+          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How much your eye movement counts. 1.0 uses the Beam app's own setting. Higher values move the view more, lower values less.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
          </property>
          <property name="decimals">
           <number>2</number>

@@ -87,6 +87,9 @@
          </property>
          <item>
           <widget class="QSpinBox" name="spinIPFirstNibble">
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The network address of the PC that receives the data. Use 127.0.0.1 for this PC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
            <property name="maximumSize">
             <size>
              <width>60</width>
@@ -103,6 +106,9 @@
          </item>
          <item>
           <widget class="QSpinBox" name="spinIPSecondNibble">
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The network address of the PC that receives the data. Use 127.0.0.1 for this PC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
            <property name="maximumSize">
             <size>
              <width>60</width>
@@ -119,6 +125,9 @@
          </item>
          <item>
           <widget class="QSpinBox" name="spinIPThirdNibble">
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The network address of the PC that receives the data. Use 127.0.0.1 for this PC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
            <property name="maximumSize">
             <size>
              <width>60</width>
@@ -135,6 +144,9 @@
          </item>
          <item>
           <widget class="QSpinBox" name="spinIPFourthNibble">
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The network address of the PC that receives the data. Use 127.0.0.1 for this PC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
            <property name="maximumSize">
             <size>
              <width>60</width>
@@ -154,6 +166,9 @@
       </item>
       <item row="1" column="1">
        <widget class="QSpinBox" name="spinPortNumber">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Network port number. Use the same number in the other program.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
           <horstretch>0</horstretch>
@@ -170,6 +185,9 @@
       </item>
       <item row="0" column="0">
        <widget class="QLabel" name="label_4">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The network address of the PC that receives the data. Use 127.0.0.1 for this PC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
           <horstretch>0</horstretch>
@@ -183,6 +201,9 @@
       </item>
       <item row="1" column="0">
        <widget class="QLabel" name="label_5">
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Network port number. Use the same number in the other program.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="sizePolicy">
          <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
           <horstretch>0</horstretch>
